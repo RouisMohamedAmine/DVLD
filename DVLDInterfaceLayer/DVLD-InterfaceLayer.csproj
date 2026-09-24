@@ -46,154 +46,154 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ctrlDetainInfo.cs">
+    <Compile Include="Applications\ctrlDetainInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlDetainInfo.Designer.cs">
+    <Compile Include="Applications\ctrlDetainInfo.Designer.cs">
       <DependentUpon>ctrlDetainInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlReplacementAppInfo.cs">
+    <Compile Include="Applications\ctrlReplacementAppInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlReplacementAppInfo.Designer.cs">
+    <Compile Include="Applications\ctrlReplacementAppInfo.Designer.cs">
       <DependentUpon>ctrlReplacementAppInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmDetainLicenses.cs">
+    <Compile Include="Applications\frmDetainLicenses.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmDetainLicenses.Designer.cs">
+    <Compile Include="Applications\frmDetainLicenses.Designer.cs">
       <DependentUpon>frmDetainLicenses.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManageDetainedLicenses.cs">
+    <Compile Include="Licenses\frmManageDetainedLicenses.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManageDetainedLicenses.Designer.cs">
+    <Compile Include="Licenses\frmManageDetainedLicenses.Designer.cs">
       <DependentUpon>frmManageDetainedLicenses.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmRealeaseLicense.cs">
+    <Compile Include="Applications\frmRealeaseLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmRealeaseLicense.Designer.cs">
+    <Compile Include="Applications\frmRealeaseLicense.Designer.cs">
       <DependentUpon>frmRealeaseLicense.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmReplacement.cs">
+    <Compile Include="Applications\frmReplacement.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmReplacement.Designer.cs">
+    <Compile Include="Applications\frmReplacement.Designer.cs">
       <DependentUpon>frmReplacement.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmRenewLocalLicense.cs">
+    <Compile Include="Applications\frmRenewLocalLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmRenewLocalLicense.Designer.cs">
+    <Compile Include="Applications\frmRenewLocalLicense.Designer.cs">
       <DependentUpon>frmRenewLocalLicense.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmintLicenseInfo.cs">
+    <Compile Include="Licenses\frmintLicenseInfo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmintLicenseInfo.Designer.cs">
+    <Compile Include="Licenses\frmintLicenseInfo.Designer.cs">
       <DependentUpon>frmintLicenseInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmIssueIntLicense.cs">
+    <Compile Include="Licenses\frmIssueIntLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmIssueIntLicense.Designer.cs">
+    <Compile Include="Licenses\frmIssueIntLicense.Designer.cs">
       <DependentUpon>frmIssueIntLicense.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManageInternationalLicenses.cs">
+    <Compile Include="Licenses\frmManageInternationalLicenses.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManageInternationalLicenses.Designer.cs">
+    <Compile Include="Licenses\frmManageInternationalLicenses.Designer.cs">
       <DependentUpon>frmManageInternationalLicenses.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmLicensecHestory.cs">
+    <Compile Include="Licenses\frmLicensecHestory.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmLicensecHestory.Designer.cs">
+    <Compile Include="Licenses\frmLicensecHestory.Designer.cs">
       <DependentUpon>frmLicensecHestory.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManageDrivers.cs">
+    <Compile Include="Drivers\frmManageDrivers.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManageDrivers.Designer.cs">
+    <Compile Include="Drivers\frmManageDrivers.Designer.cs">
       <DependentUpon>frmManageDrivers.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmLicenseInfo.cs">
+    <Compile Include="Licenses\frmLicenseInfo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmLicenseInfo.Designer.cs">
+    <Compile Include="Licenses\frmLicenseInfo.Designer.cs">
       <DependentUpon>frmLicenseInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmIssueFirstTime.cs">
+    <Compile Include="Licenses\frmIssueFirstTime.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmIssueFirstTime.Designer.cs">
+    <Compile Include="Licenses\frmIssueFirstTime.Designer.cs">
       <DependentUpon>frmIssueFirstTime.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmTakeTest.cs">
+    <Compile Include="Tests\frmTakeTest.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmTakeTest.Designer.cs">
+    <Compile Include="Tests\frmTakeTest.Designer.cs">
       <DependentUpon>frmTakeTest.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmScheduleTest.cs">
+    <Compile Include="Tests\frmScheduleTest.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmScheduleTest.Designer.cs">
+    <Compile Include="Tests\frmScheduleTest.Designer.cs">
       <DependentUpon>frmScheduleTest.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmTestAppointment.cs">
+    <Compile Include="Tests\frmTestAppointment.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmTestAppointment.Designer.cs">
+    <Compile Include="Tests\frmTestAppointment.Designer.cs">
       <DependentUpon>frmTestAppointment.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmShowApplicationDetails.cs">
+    <Compile Include="Applications\frmShowApplicationDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmShowApplicationDetails.Designer.cs">
+    <Compile Include="Applications\frmShowApplicationDetails.Designer.cs">
       <DependentUpon>frmShowApplicationDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManageLocalDrivingLicense.cs">
+    <Compile Include="Licenses\frmManageLocalDrivingLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManageLocalDrivingLicense.Designer.cs">
+    <Compile Include="Licenses\frmManageLocalDrivingLicense.Designer.cs">
       <DependentUpon>frmManageLocalDrivingLicense.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmNewLocalDrivingLicenceApplication.cs">
+    <Compile Include="Applications\frmNewLocalDrivingLicenceApplication.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmNewLocalDrivingLicenceApplication.Designer.cs">
+    <Compile Include="Applications\frmNewLocalDrivingLicenceApplication.Designer.cs">
       <DependentUpon>frmNewLocalDrivingLicenceApplication.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmEditTestTypes.cs">
+    <Compile Include="Tests\frmEditTestTypes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmEditTestTypes.Designer.cs">
+    <Compile Include="Tests\frmEditTestTypes.Designer.cs">
       <DependentUpon>frmEditTestTypes.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManageTestTypes.cs">
+    <Compile Include="Tests\frmManageTestTypes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManageTestTypes.Designer.cs">
+    <Compile Include="Tests\frmManageTestTypes.Designer.cs">
       <DependentUpon>frmManageTestTypes.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmEditApplicatonTypes.cs">
+    <Compile Include="Applications\frmEditApplicatonTypes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmEditApplicatonTypes.Designer.cs">
+    <Compile Include="Applications\frmEditApplicatonTypes.Designer.cs">
       <DependentUpon>frmEditApplicatonTypes.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManageApplicationTypes.cs">
+    <Compile Include="Applications\frmManageApplicationTypes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManageApplicationTypes.Designer.cs">
+    <Compile Include="Applications\frmManageApplicationTypes.Designer.cs">
       <DependentUpon>frmManageApplicationTypes.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmLogin.cs">
+    <Compile Include="Login\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmLogin.Designer.cs">
+    <Compile Include="Login\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
     <Compile Include="frmMain.cs">
@@ -202,228 +202,228 @@
     <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmAddEditUser.cs">
+    <Compile Include="Users\frmAddEditUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAddEditUser.Designer.cs">
+    <Compile Include="Users\frmAddEditUser.Designer.cs">
       <DependentUpon>frmAddEditUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmUserDetails.cs">
+    <Compile Include="Users\frmUserDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmUserDetails.Designer.cs">
+    <Compile Include="Users\frmUserDetails.Designer.cs">
       <DependentUpon>frmUserDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmChangePassword.cs">
+    <Compile Include="Users\frmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmChangePassword.Designer.cs">
+    <Compile Include="Users\frmChangePassword.Designer.cs">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmAddEdit.cs">
+    <Compile Include="People\frmAddEdit.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAddEdit.Designer.cs">
+    <Compile Include="People\frmAddEdit.Designer.cs">
       <DependentUpon>frmAddEdit.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmPersonDetails.cs">
+    <Compile Include="People\frmPersonDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmPersonDetails.Designer.cs">
+    <Compile Include="People\frmPersonDetails.Designer.cs">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManageUsers.cs">
+    <Compile Include="Users\frmManageUsers.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManageUsers.Designer.cs">
+    <Compile Include="Users\frmManageUsers.Designer.cs">
       <DependentUpon>frmManageUsers.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManagePeople.cs">
+    <Compile Include="People\frmManagePeople.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManagePeople.Designer.cs">
+    <Compile Include="People\frmManagePeople.Designer.cs">
       <DependentUpon>frmManagePeople.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ctrlShowDetails.cs">
+    <Compile Include="People\ctrlShowDetails.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlShowDetails.Designer.cs">
+    <Compile Include="People\ctrlShowDetails.Designer.cs">
       <DependentUpon>ctrlShowDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlAdd-EditPerson.cs">
+    <Compile Include="People\ctrlAdd-EditPerson.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlAdd-EditPerson.Designer.cs">
+    <Compile Include="People\ctrlAdd-EditPerson.Designer.cs">
       <DependentUpon>ctrlAdd-EditPerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlShowUserDetails.cs">
+    <Compile Include="Users\ctrlShowUserDetails.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlShowUserDetails.Designer.cs">
+    <Compile Include="Users\ctrlShowUserDetails.Designer.cs">
       <DependentUpon>ctrlShowUserDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlPersonalInfo.cs">
+    <Compile Include="People\ctrlPersonalInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlPersonalInfo.Designer.cs">
+    <Compile Include="People\ctrlPersonalInfo.Designer.cs">
       <DependentUpon>ctrlPersonalInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlApplicationDetails.cs">
+    <Compile Include="Applications\ctrlApplicationDetails.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlApplicationDetails.Designer.cs">
+    <Compile Include="Applications\ctrlApplicationDetails.Designer.cs">
       <DependentUpon>ctrlApplicationDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlLicenseInfo.cs">
+    <Compile Include="Licenses\ctrlLicenseInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlLicenseInfo.Designer.cs">
+    <Compile Include="Licenses\ctrlLicenseInfo.Designer.cs">
       <DependentUpon>ctrlLicenseInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlIntAppInfo.cs">
+    <Compile Include="Applications\ctrlIntAppInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlIntAppInfo.Designer.cs">
+    <Compile Include="Applications\ctrlIntAppInfo.Designer.cs">
       <DependentUpon>ctrlIntAppInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlintLicenseInfo.cs">
+    <Compile Include="Licenses\ctrlintLicenseInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlintLicenseInfo.Designer.cs">
+    <Compile Include="Licenses\ctrlintLicenseInfo.Designer.cs">
       <DependentUpon>ctrlintLicenseInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlAppNewLicenseInfo.cs">
+    <Compile Include="Applications\ctrlAppNewLicenseInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlAppNewLicenseInfo.Designer.cs">
+    <Compile Include="Applications\ctrlAppNewLicenseInfo.Designer.cs">
       <DependentUpon>ctrlAppNewLicenseInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlReleaseApplicationInfo.cs">
+    <Compile Include="Applications\ctrlReleaseApplicationInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlReleaseApplicationInfo.Designer.cs">
+    <Compile Include="Applications\ctrlReleaseApplicationInfo.Designer.cs">
       <DependentUpon>ctrlReleaseApplicationInfo.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="ctrlAdd-EditPerson.resx">
+    <EmbeddedResource Include="People\ctrlAdd-EditPerson.resx">
       <DependentUpon>ctrlAdd-EditPerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlApplicationDetails.resx">
+    <EmbeddedResource Include="Applications\ctrlApplicationDetails.resx">
       <DependentUpon>ctrlApplicationDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlAppNewLicenseInfo.resx">
+    <EmbeddedResource Include="Applications\ctrlAppNewLicenseInfo.resx">
       <DependentUpon>ctrlAppNewLicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlDetainInfo.resx">
+    <EmbeddedResource Include="Applications\ctrlDetainInfo.resx">
       <DependentUpon>ctrlDetainInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlIntAppInfo.resx">
+    <EmbeddedResource Include="Applications\ctrlIntAppInfo.resx">
       <DependentUpon>ctrlIntAppInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlintLicenseInfo.resx">
+    <EmbeddedResource Include="Licenses\ctrlintLicenseInfo.resx">
       <DependentUpon>ctrlintLicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlLicenseInfo.resx">
+    <EmbeddedResource Include="Licenses\ctrlLicenseInfo.resx">
       <DependentUpon>ctrlLicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlPersonalInfo.resx">
+    <EmbeddedResource Include="People\ctrlPersonalInfo.resx">
       <DependentUpon>ctrlPersonalInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlReplacementAppInfo.resx">
+    <EmbeddedResource Include="Applications\ctrlReplacementAppInfo.resx">
       <DependentUpon>ctrlReplacementAppInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmDetainLicenses.resx">
+    <EmbeddedResource Include="Applications\frmDetainLicenses.resx">
       <DependentUpon>frmDetainLicenses.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmintLicenseInfo.resx">
+    <EmbeddedResource Include="Licenses\frmintLicenseInfo.resx">
       <DependentUpon>frmintLicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmIssueIntLicense.resx">
+    <EmbeddedResource Include="Licenses\frmIssueIntLicense.resx">
       <DependentUpon>frmIssueIntLicense.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmIssueFirstTime.resx">
+    <EmbeddedResource Include="Licenses\frmIssueFirstTime.resx">
       <DependentUpon>frmIssueFirstTime.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmEditTestTypes.resx">
+    <EmbeddedResource Include="Tests\frmEditTestTypes.resx">
       <DependentUpon>frmEditTestTypes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmEditApplicatonTypes.resx">
+    <EmbeddedResource Include="Applications\frmEditApplicatonTypes.resx">
       <DependentUpon>frmEditApplicatonTypes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAddEdit.resx">
+    <EmbeddedResource Include="People\frmAddEdit.resx">
       <DependentUpon>frmAddEdit.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAddEditUser.resx">
+    <EmbeddedResource Include="Users\frmAddEditUser.resx">
       <DependentUpon>frmAddEditUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmChangePassword.resx">
+    <EmbeddedResource Include="Users\frmChangePassword.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLicensecHestory.resx">
+    <EmbeddedResource Include="Licenses\frmLicensecHestory.resx">
       <DependentUpon>frmLicensecHestory.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLicenseInfo.resx">
+    <EmbeddedResource Include="Licenses\frmLicenseInfo.resx">
       <DependentUpon>frmLicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManageDetainedLicenses.resx">
+    <EmbeddedResource Include="Licenses\frmManageDetainedLicenses.resx">
       <DependentUpon>frmManageDetainedLicenses.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManageDrivers.resx">
+    <EmbeddedResource Include="Drivers\frmManageDrivers.resx">
       <DependentUpon>frmManageDrivers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManageInternationalLicenses.resx">
+    <EmbeddedResource Include="Licenses\frmManageInternationalLicenses.resx">
       <DependentUpon>frmManageInternationalLicenses.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManageLocalDrivingLicense.resx">
+    <EmbeddedResource Include="Licenses\frmManageLocalDrivingLicense.resx">
       <DependentUpon>frmManageLocalDrivingLicense.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLogin.resx">
+    <EmbeddedResource Include="Login\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManageApplicationTypes.resx">
+    <EmbeddedResource Include="Applications\frmManageApplicationTypes.resx">
       <DependentUpon>frmManageApplicationTypes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManagePeople.resx">
+    <EmbeddedResource Include="People\frmManagePeople.resx">
       <DependentUpon>frmManagePeople.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManageTestTypes.resx">
+    <EmbeddedResource Include="Tests\frmManageTestTypes.resx">
       <DependentUpon>frmManageTestTypes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmNewLocalDrivingLicenceApplication.resx">
+    <EmbeddedResource Include="Applications\frmNewLocalDrivingLicenceApplication.resx">
       <DependentUpon>frmNewLocalDrivingLicenceApplication.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmPersonDetails.resx">
+    <EmbeddedResource Include="People\frmPersonDetails.resx">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManageUsers.resx">
+    <EmbeddedResource Include="Users\frmManageUsers.resx">
       <DependentUpon>frmManageUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRealeaseLicense.resx">
+    <EmbeddedResource Include="Applications\frmRealeaseLicense.resx">
       <DependentUpon>frmRealeaseLicense.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRenewLocalLicense.resx">
+    <EmbeddedResource Include="Applications\frmRenewLocalLicense.resx">
       <DependentUpon>frmRenewLocalLicense.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmReplacement.resx">
+    <EmbeddedResource Include="Applications\frmReplacement.resx">
       <DependentUpon>frmReplacement.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmScheduleTest.resx">
+    <EmbeddedResource Include="Tests\frmScheduleTest.resx">
       <DependentUpon>frmScheduleTest.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmShowApplicationDetails.resx">
+    <EmbeddedResource Include="Applications\frmShowApplicationDetails.resx">
       <DependentUpon>frmShowApplicationDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmTakeTest.resx">
+    <EmbeddedResource Include="Tests\frmTakeTest.resx">
       <DependentUpon>frmTakeTest.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmUserDetails.resx">
+    <EmbeddedResource Include="Users\frmUserDetails.resx">
       <DependentUpon>frmUserDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmTestAppointment.resx">
+    <EmbeddedResource Include="Tests\frmTestAppointment.resx">
       <DependentUpon>frmTestAppointment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -431,13 +431,13 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlShowDetails.resx">
+    <EmbeddedResource Include="People\ctrlShowDetails.resx">
       <DependentUpon>ctrlShowDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlShowUserDetails.resx">
+    <EmbeddedResource Include="Users\ctrlShowUserDetails.resx">
       <DependentUpon>ctrlShowUserDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlReleaseApplicationInfo.resx">
+    <EmbeddedResource Include="Applications\ctrlReleaseApplicationInfo.resx">
       <DependentUpon>ctrlReleaseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
