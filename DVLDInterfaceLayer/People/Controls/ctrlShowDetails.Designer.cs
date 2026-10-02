@@ -111,7 +111,6 @@
             this.pbPersonImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbPersonImage.TabIndex = 26;
             this.pbPersonImage.TabStop = false;
-            this.pbPersonImage.Click += new System.EventHandler(this.pbPersonImage_Click);
             // 
             // lblEmail
             // 
@@ -349,9 +348,8 @@
             this.label2.Size = new System.Drawing.Size(56, 16);
             this.label2.TabIndex = 3;
             this.label2.Text = " Name :";
-            this.label2.Click += new System.EventHandler(this.label2_Click_1);
             // 
-            // label1
+           // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -372,7 +370,7 @@
             this.lblPersonID.Size = new System.Drawing.Size(64, 25);
             this.lblPersonID.TabIndex = 1;
             this.lblPersonID.Text = "[N/A]";
-            this.lblPersonID.Click += new System.EventHandler(this.label2_Click);
+  
             // 
             // lbl1
             // 

@@ -13,7 +13,7 @@ namespace DVLDInterfaceLayer
 {
     public partial class frmManageInternationalLicenses : Form
     {
-        private DataTable _dtIntLicenses;
+        private DataView _dvIntLicenses;
         public frmManageInternationalLicenses()
         {
             InitializeComponent();
@@ -21,62 +21,53 @@ namespace DVLDInterfaceLayer
 
         private void frmManageInternationalLicenses_Load(object sender, EventArgs e)
         {
-            _dtIntLicenses = DVLD_BuisnessLayer.clsInternationalLicenses.GetAllInternationalLicenses();
+            _dvIntLicenses = DVLD_BuisnessLayer.clsInternationalLicenses.GetAllInternationalLicenses().DefaultView;
 
-            dvgInternationalDL.DataSource = _dtIntLicenses;
+            dvgInternationalDL.DataSource = _dvIntLicenses;
 
             cbFilter.SelectedIndex = 0;
 
-           lblLicensesRecords .Text = _dtIntLicenses.Rows.Count.ToString();
+            lblLicensesRecords .Text = dvgInternationalDL.Rows.Count.ToString();
+
         }
 
         private void LoadData()
         {
-            _dtIntLicenses = DVLD_BuisnessLayer.clsInternationalLicenses.GetAllInternationalLicenses();
+            _dvIntLicenses = DVLD_BuisnessLayer.clsInternationalLicenses.GetAllInternationalLicenses().DefaultView;
+
+            dvgInternationalDL.DataSource = _dvIntLicenses;
+
+            lblLicensesRecords.Text = dvgInternationalDL.Rows.Count.ToString();
+
         }
 
-        private void ApplyFilter()
+        public void ApplyFilter(string Text, string FilterBy)
         {
-            string FilterColumn = "";
+            _dvIntLicenses.RowFilter = "[" + FilterBy + "]=" + Text;
+        }
 
-            switch (cbFilter.Text)
+        private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbFilter.SelectedIndex == 0)
             {
-                case "Int. License ID":
-                    FilterColumn = "Int.License ID";
-                    break;
+                tbFilter.Visible = false;
 
-                case "Application ID":
-                    FilterColumn = "Application ID";
-                    break;
-
-                case "Driver ID":
-                    FilterColumn = "DriverID";
-                    break;
-
-                case "Local License ID":
-                    FilterColumn = "L.License ID";
-                    break;
+                return;
             }
 
-            if (FilterColumn == "")
-            {
-                _dtIntLicenses.DefaultView.RowFilter = "";
-            }
             else
+                tbFilter.Visible = true;
+        }
+
+        private void tbFilter_TextChanged(object sender, EventArgs e)
+        {
+            if (tbFilter.Text == "")
             {
-                if (int.TryParse(tbFilter.Text, out int ID))
-                {
-                    _dtIntLicenses.DefaultView.RowFilter =
-                        $"[{FilterColumn}] = {ID}";
-                }
-                else
-                {
-                    _dtIntLicenses.DefaultView.RowFilter = "";
-                }
+                _dvIntLicenses.RowFilter = "";
+                return;
             }
 
-            dvgInternationalDL.DataSource =
-                _dtIntLicenses.DefaultView;
+            ApplyFilter(tbFilter.Text.ToString(), cbFilter.SelectedItem.ToString());
         }
 
         private void dvgInternationalDL_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
@@ -124,7 +115,6 @@ namespace DVLDInterfaceLayer
 
         }
 
-
         private void Frm_Issued(int AppID, int InternationalLicenseID)
         {
             LoadData();
@@ -135,5 +125,6 @@ namespace DVLDInterfaceLayer
 
             frm.ShowDialog();
         }
+
     }
 }

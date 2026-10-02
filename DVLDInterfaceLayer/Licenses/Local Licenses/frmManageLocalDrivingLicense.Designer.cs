@@ -35,15 +35,6 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.dataGridView5 = new System.Windows.Forms.DataGridView();
             this.cmsLicenseFeautures = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.label4 = new System.Windows.Forms.Label();
-            this.lblPeopleRecords = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.cbFilter = new System.Windows.Forms.ComboBox();
-            this.cbStatus = new System.Windows.Forms.ComboBox();
-            this.tbFilter = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.btnAddDriverLicense = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
             this.showDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.editLicenseAppToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cancelApplicationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -55,6 +46,15 @@
             this.IssueDLToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showLicensesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showPersonLicenseHistoryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.label4 = new System.Windows.Forms.Label();
+            this.lblPeopleRecords = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.cbFilter = new System.Windows.Forms.ComboBox();
+            this.cbStatus = new System.Windows.Forms.ComboBox();
+            this.tbFilter = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.btnAddDriverLicense = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
             this.pbManagePeople = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView5)).BeginInit();
@@ -126,131 +126,6 @@
             this.showPersonLicenseHistoryToolStripMenuItem});
             this.cmsLicenseFeautures.Name = "contextMenuStrip2";
             this.cmsLicenseFeautures.Size = new System.Drawing.Size(307, 308);
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(10, 469);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(101, 20);
-            this.label4.TabIndex = 12;
-            this.label4.Text = "# Records :";
-            // 
-            // lblPeopleRecords
-            // 
-            this.lblPeopleRecords.AutoSize = true;
-            this.lblPeopleRecords.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPeopleRecords.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.lblPeopleRecords.Location = new System.Drawing.Point(113, 469);
-            this.lblPeopleRecords.Name = "lblPeopleRecords";
-            this.lblPeopleRecords.Size = new System.Drawing.Size(38, 20);
-            this.lblPeopleRecords.TabIndex = 13;
-            this.lblPeopleRecords.Text = "N/A";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(13, 197);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(72, 16);
-            this.label1.TabIndex = 15;
-            this.label1.Text = "Filter By :";
-            // 
-            // cbFilter
-            // 
-            this.cbFilter.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.cbFilter.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cbFilter.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.cbFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilter.FormattingEnabled = true;
-            this.cbFilter.Items.AddRange(new object[] {
-            "None",
-            "L.D.L.AppID",
-            "National No.",
-            "Full Name",
-            "Status"});
-            this.cbFilter.Location = new System.Drawing.Point(91, 193);
-            this.cbFilter.Name = "cbFilter";
-            this.cbFilter.Size = new System.Drawing.Size(155, 21);
-            this.cbFilter.TabIndex = 16;
-            this.cbFilter.SelectedIndexChanged += new System.EventHandler(this.cbFilter_SelectedIndexChanged);
-            // 
-            // cbStatus
-            // 
-            this.cbStatus.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.cbStatus.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cbStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbStatus.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.cbStatus.FormattingEnabled = true;
-            this.cbStatus.Items.AddRange(new object[] {
-            "New",
-            "Canceled",
-            "Completed"});
-            this.cbStatus.Location = new System.Drawing.Point(252, 192);
-            this.cbStatus.Name = "cbStatus";
-            this.cbStatus.Size = new System.Drawing.Size(100, 21);
-            this.cbStatus.TabIndex = 17;
-            this.cbStatus.SelectedIndexChanged += new System.EventHandler(this.cbStatus_SelectedIndexChanged);
-            // 
-            // tbFilter
-            // 
-            this.tbFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tbFilter.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbFilter.Location = new System.Drawing.Point(252, 193);
-            this.tbFilter.Name = "tbFilter";
-            this.tbFilter.Size = new System.Drawing.Size(194, 21);
-            this.tbFilter.TabIndex = 18;
-            this.tbFilter.TextChanged += new System.EventHandler(this.tbFilter_TextChanged);
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("Arial", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(288, 133);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(465, 34);
-            this.label2.TabIndex = 19;
-            this.label2.Text = "Manage Local Driving Licenses  ";
-            // 
-            // btnAddDriverLicense
-            // 
-            this.btnAddDriverLicense.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnAddDriverLicense.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAddDriverLicense.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btnAddDriverLicense.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gainsboro;
-            this.btnAddDriverLicense.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddDriverLicense.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddDriverLicense.ForeColor = System.Drawing.Color.Black;
-            this.btnAddDriverLicense.Image = global::DVLDInterfaceLayer.Properties.Resources.credit_card__1_;
-            this.btnAddDriverLicense.Location = new System.Drawing.Point(789, 175);
-            this.btnAddDriverLicense.Name = "btnAddDriverLicense";
-            this.btnAddDriverLicense.Size = new System.Drawing.Size(75, 48);
-            this.btnAddDriverLicense.TabIndex = 20;
-            this.btnAddDriverLicense.UseVisualStyleBackColor = false;
-            this.btnAddDriverLicense.Click += new System.EventHandler(this.btnAddDriverLicense_Click);
-            // 
-            // btnClose
-            // 
-            this.btnClose.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btnClose.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gainsboro;
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.ForeColor = System.Drawing.Color.Black;
-            this.btnClose.Image = global::DVLDInterfaceLayer.Properties.Resources.close2;
-            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(755, 459);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(110, 30);
-            this.btnClose.TabIndex = 14;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = false;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -355,6 +230,132 @@
             this.showPersonLicenseHistoryToolStripMenuItem.Size = new System.Drawing.Size(306, 38);
             this.showPersonLicenseHistoryToolStripMenuItem.Text = "Show Person License History";
             this.showPersonLicenseHistoryToolStripMenuItem.Click += new System.EventHandler(this.showPersonLicenseHistoryToolStripMenuItem_Click);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(10, 469);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(101, 20);
+            this.label4.TabIndex = 12;
+            this.label4.Text = "# Records :";
+            // 
+            // lblPeopleRecords
+            // 
+            this.lblPeopleRecords.AutoSize = true;
+            this.lblPeopleRecords.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPeopleRecords.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.lblPeopleRecords.Location = new System.Drawing.Point(113, 469);
+            this.lblPeopleRecords.Name = "lblPeopleRecords";
+            this.lblPeopleRecords.Size = new System.Drawing.Size(38, 20);
+            this.lblPeopleRecords.TabIndex = 13;
+            this.lblPeopleRecords.Text = "N/A";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(13, 197);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(72, 16);
+            this.label1.TabIndex = 15;
+            this.label1.Text = "Filter By :";
+            // 
+            // cbFilter
+            // 
+            this.cbFilter.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.cbFilter.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cbFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbFilter.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.cbFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbFilter.FormattingEnabled = true;
+            this.cbFilter.Items.AddRange(new object[] {
+            "None",
+            "L.D.L.AppID",
+            "National No.",
+            "Full Name",
+            "Status"});
+            this.cbFilter.Location = new System.Drawing.Point(91, 193);
+            this.cbFilter.Name = "cbFilter";
+            this.cbFilter.Size = new System.Drawing.Size(155, 21);
+            this.cbFilter.TabIndex = 16;
+            this.cbFilter.SelectedIndexChanged += new System.EventHandler(this.cbFilter_SelectedIndexChanged);
+            // 
+            // cbStatus
+            // 
+            this.cbStatus.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.cbStatus.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cbStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbStatus.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.cbStatus.FormattingEnabled = true;
+            this.cbStatus.Items.AddRange(new object[] {
+            "New",
+            "Canceled",
+            "Completed"});
+            this.cbStatus.Location = new System.Drawing.Point(252, 192);
+            this.cbStatus.Name = "cbStatus";
+            this.cbStatus.Size = new System.Drawing.Size(100, 21);
+            this.cbStatus.TabIndex = 17;
+            this.cbStatus.SelectedIndexChanged += new System.EventHandler(this.cbStatus_SelectedIndexChanged);
+            // 
+            // tbFilter
+            // 
+            this.tbFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tbFilter.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbFilter.Location = new System.Drawing.Point(252, 193);
+            this.tbFilter.Name = "tbFilter";
+            this.tbFilter.Size = new System.Drawing.Size(194, 21);
+            this.tbFilter.TabIndex = 18;
+            this.tbFilter.TextChanged += new System.EventHandler(this.tbFilter_TextChanged);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Arial", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(288, 133);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(465, 34);
+            this.label2.TabIndex = 19;
+            this.label2.Text = "Manage Local Driving Licenses  ";
+            // 
+            // btnAddDriverLicense
+            // 
+            this.btnAddDriverLicense.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnAddDriverLicense.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddDriverLicense.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnAddDriverLicense.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gainsboro;
+            this.btnAddDriverLicense.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddDriverLicense.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddDriverLicense.ForeColor = System.Drawing.Color.Black;
+            this.btnAddDriverLicense.Image = global::DVLDInterfaceLayer.Properties.Resources.credit_card__1_;
+            this.btnAddDriverLicense.Location = new System.Drawing.Point(789, 175);
+            this.btnAddDriverLicense.Name = "btnAddDriverLicense";
+            this.btnAddDriverLicense.Size = new System.Drawing.Size(75, 48);
+            this.btnAddDriverLicense.TabIndex = 20;
+            this.btnAddDriverLicense.UseVisualStyleBackColor = false;
+            this.btnAddDriverLicense.Click += new System.EventHandler(this.btnAddDriverLicense_Click);
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnClose.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gainsboro;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Image = global::DVLDInterfaceLayer.Properties.Resources.close2;
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnClose.Location = new System.Drawing.Point(755, 459);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(110, 30);
+            this.btnClose.TabIndex = 14;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // pbManagePeople
             // 

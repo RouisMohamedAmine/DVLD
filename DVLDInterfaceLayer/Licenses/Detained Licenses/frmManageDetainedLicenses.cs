@@ -14,7 +14,8 @@ namespace DVLDInterfaceLayer
     public partial class frmManageDetainedLicenses : Form
     {
         clsDetainLicenses Detain;
-        private DataTable _dtDetained;
+
+        private DataView _dvDetained;
         public frmManageDetainedLicenses()
         {
             InitializeComponent();
@@ -36,137 +37,85 @@ namespace DVLDInterfaceLayer
         private void frmManageDetainedLicenses_Load(object sender, EventArgs e)
         {
 
-            _dtDetained = DVLD_BuisnessLayer.clsDetainLicenses.GetAllDetainedLicenses();
+            _dvDetained = DVLD_BuisnessLayer.clsDetainLicenses.GetAllDetainedLicenses().DefaultView;
 
-            dvgDetained.DataSource = _dtDetained;
+            dvgDetained.DataSource = _dvDetained;
 
             cbFilter.SelectedIndex = 0;
 
-            lblPeopleRecords.Text = _dtDetained.Rows.Count.ToString();
+            lblPeopleRecords.Text = dvgDetained.Rows.Count.ToString();
 
             UpdateReleaseOption();
         }
 
         private void LoadFormData()
         {
-            _dtDetained =
-                DVLD_BuisnessLayer.clsDetainLicenses.GetAllDetainedLicenses();
+            _dvDetained =
+                DVLD_BuisnessLayer.clsDetainLicenses.GetAllDetainedLicenses().DefaultView;
 
-            dvgDetained.DataSource = _dtDetained;
-
-            ApplyFilter();
+            dvgDetained.DataSource = _dvDetained;
 
             lblPeopleRecords.Text =
-                _dtDetained.DefaultView.Count.ToString();
+                _dvDetained.Count.ToString();
 
             UpdateReleaseOption() ;
         }
-        private void ApplyFilter()
-        {
-            string FilterColumn = "";
-
-            switch (cbFilter.Text)
-            {
-                case "Detain ID":
-                    FilterColumn = "DetainID";
-                    break;
-
-                case "Is Released":
-                    FilterColumn = "IsReleased";
-                    break;
-
-                case "National No.":
-                    FilterColumn = "NationalNo";
-                    break;
-
-                case "Full Name":
-                    FilterColumn = "FullName";
-                    break;
-
-                case "Release Application ID":
-                    FilterColumn = "ReleaseAppID";
-                    break;
-            }
-
-            if (FilterColumn == "")
-            {
-                _dtDetained.DefaultView.RowFilter = "";
-            }
-            else if (FilterColumn == "IsReleased")
-            {
-                if (cbIsReleased.Text == "Yes")
-                {
-                    _dtDetained.DefaultView.RowFilter = "[IsReleased] = true";
-                }
-                else if (cbIsReleased.Text == "No")
-                {
-                    _dtDetained.DefaultView.RowFilter = "[IsReleased] = false";
-                }
-                else
-                {
-                    _dtDetained.DefaultView.RowFilter = "";
-                }
-            }
-            else if (FilterColumn == "DetainID" ||
-                     FilterColumn == "ReleaseAppID")
-            {
-                if (int.TryParse(tbFilter.Text, out int ID))
-                {
-                    _dtDetained.DefaultView.RowFilter =
-                        $"[{FilterColumn}] = {ID}";
-                }
-                else
-                {
-                    _dtDetained.DefaultView.RowFilter = "";
-                }
-            }
-            else
-            {
-                _dtDetained.DefaultView.RowFilter =
-                    $"[{FilterColumn}] LIKE '%{tbFilter.Text.Replace("'", "''")}%'";
-            }
-
-            dvgDetained.DataSource = _dtDetained.DefaultView;
-
-            lblPeopleRecords.Text =
-                _dtDetained.DefaultView.Count.ToString();
-        }
-
-
 
         private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
-            if (cbFilter.Text == "None")
+            if (cbFilter.SelectedIndex == 0)
             {
+                tbFilter.Visible = false;
                 cbIsReleased.Visible = false;
-                tbFilter.Visible = false;
-
-                tbFilter.Clear();
+                return;
             }
-            else if (cbFilter.Text == "Is Released")
+            else if (cbFilter.SelectedIndex == 2)
             {
-                cbIsReleased.Visible = true;
-                tbFilter.Visible = false;
+                tbFilter.Clear();
 
+                tbFilter.Visible = false;
+                cbIsReleased.Visible = true;
                 cbIsReleased.SelectedIndex = 0;
             }
-
             else
             {
-                cbIsReleased.Visible = false;
                 tbFilter.Visible = true;
-
-                tbFilter.Clear();
-
+                cbIsReleased.Visible = false;
             }
-
-                ApplyFilter();
         }
 
+        public void ApplyFilter(string Text, string FilterBy)
+        {
+            if (FilterBy == "NationalNo"|| FilterBy == "FullName")
+            {
+                _dvDetained.RowFilter = $"[{FilterBy}] LIKE '{Text}%'";
+            }
+            else
+            {
+                _dvDetained.RowFilter = $"[{FilterBy}] = {Text}";
+            }
+        }
+
+        private void tbFilter_TextChanged(object sender, EventArgs e)
+        {
+            if (tbFilter.Text == "")
+            {
+                _dvDetained.RowFilter = "";
+                return;
+            }
+
+            ApplyFilter(tbFilter.Text.ToString(), cbFilter.SelectedItem.ToString());
+        }
         private void cbIsReleased_SelectedIndexChanged(object sender, EventArgs e)
         {
-            ApplyFilter();
+            string value = cbIsReleased.SelectedItem.ToString();
+
+            if (value == "Yes")
+                value = "True";
+            else
+                value = "False";
+
+            ApplyFilter(value, cbFilter.SelectedItem.ToString());
         }
 
         private void btnDetainLicense_Click(object sender, EventArgs e)
@@ -195,11 +144,6 @@ namespace DVLDInterfaceLayer
         private void Frm_Release(int obj)
         {
             LoadFormData();
-        }
-
-        private void tbFilter_TextChanged(object sender, EventArgs e)
-        {
-            ApplyFilter();
         }
 
         private void showPersonDetailsToolStripMenuItem_Click(object sender, EventArgs e)

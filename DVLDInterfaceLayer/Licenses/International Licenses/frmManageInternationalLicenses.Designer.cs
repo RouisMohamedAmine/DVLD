@@ -39,11 +39,11 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.dvgInternationalDL = new System.Windows.Forms.DataGridView();
             this.cmsIntLicenses = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.lblLicensesRecords = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
             this.showPersonDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showLicenseDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showLicenseHistoryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.lblLicensesRecords = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnAddDriverLicense = new System.Windows.Forms.Button();
             this.pbManagePeople = new System.Windows.Forms.PictureBox();
@@ -69,15 +69,17 @@
             // 
             this.tbFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbFilter.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbFilter.Location = new System.Drawing.Point(243, 205);
+            this.tbFilter.Location = new System.Drawing.Point(243, 207);
             this.tbFilter.Name = "tbFilter";
             this.tbFilter.Size = new System.Drawing.Size(194, 21);
             this.tbFilter.TabIndex = 24;
+            this.tbFilter.TextChanged += new System.EventHandler(this.tbFilter_TextChanged);
             // 
             // cbFilter
             // 
             this.cbFilter.BackColor = System.Drawing.Color.WhiteSmoke;
             this.cbFilter.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cbFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbFilter.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.cbFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbFilter.FormattingEnabled = true;
@@ -85,12 +87,13 @@
             "None",
             "Int.License ID",
             "Application ID",
-            "Driver ID",
+            "DriverID",
             "L.License ID"});
-            this.cbFilter.Location = new System.Drawing.Point(82, 205);
+            this.cbFilter.Location = new System.Drawing.Point(82, 207);
             this.cbFilter.Name = "cbFilter";
             this.cbFilter.Size = new System.Drawing.Size(155, 21);
             this.cbFilter.TabIndex = 23;
+            this.cbFilter.SelectedIndexChanged += new System.EventHandler(this.cbFilter_SelectedIndexChanged);
             // 
             // label1
             // 
@@ -119,7 +122,7 @@
             this.dvgInternationalDL.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.dvgInternationalDL.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells;
+            this.dvgInternationalDL.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dvgInternationalDL.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
             this.dvgInternationalDL.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dvgInternationalDL.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
@@ -131,6 +134,7 @@
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dvgInternationalDL.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dvgInternationalDL.ColumnHeadersHeight = 25;
             this.dvgInternationalDL.ContextMenuStrip = this.cmsIntLicenses;
             this.dvgInternationalDL.EnableHeadersVisualStyles = false;
             this.dvgInternationalDL.Location = new System.Drawing.Point(-3, -1);
@@ -154,12 +158,37 @@
             // 
             // cmsIntLicenses
             // 
+            this.cmsIntLicenses.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.cmsIntLicenses.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.showPersonDetailsToolStripMenuItem,
             this.showLicenseDetailsToolStripMenuItem,
             this.showLicenseHistoryToolStripMenuItem});
             this.cmsIntLicenses.Name = "cmsIntLicenses";
-            this.cmsIntLicenses.Size = new System.Drawing.Size(187, 70);
+            this.cmsIntLicenses.Size = new System.Drawing.Size(203, 118);
+            // 
+            // showPersonDetailsToolStripMenuItem
+            // 
+            this.showPersonDetailsToolStripMenuItem.Image = global::DVLDInterfaceLayer.Properties.Resources.information;
+            this.showPersonDetailsToolStripMenuItem.Name = "showPersonDetailsToolStripMenuItem";
+            this.showPersonDetailsToolStripMenuItem.Size = new System.Drawing.Size(202, 38);
+            this.showPersonDetailsToolStripMenuItem.Text = "Show Person Details";
+            this.showPersonDetailsToolStripMenuItem.Click += new System.EventHandler(this.showPersonDetailsToolStripMenuItem_Click);
+            // 
+            // showLicenseDetailsToolStripMenuItem
+            // 
+            this.showLicenseDetailsToolStripMenuItem.Image = global::DVLDInterfaceLayer.Properties.Resources.drivers_license;
+            this.showLicenseDetailsToolStripMenuItem.Name = "showLicenseDetailsToolStripMenuItem";
+            this.showLicenseDetailsToolStripMenuItem.Size = new System.Drawing.Size(202, 38);
+            this.showLicenseDetailsToolStripMenuItem.Text = "Show License Details";
+            this.showLicenseDetailsToolStripMenuItem.Click += new System.EventHandler(this.showLicenseDetailsToolStripMenuItem_Click);
+            // 
+            // showLicenseHistoryToolStripMenuItem
+            // 
+            this.showLicenseHistoryToolStripMenuItem.Image = global::DVLDInterfaceLayer.Properties.Resources.history__2_;
+            this.showLicenseHistoryToolStripMenuItem.Name = "showLicenseHistoryToolStripMenuItem";
+            this.showLicenseHistoryToolStripMenuItem.Size = new System.Drawing.Size(202, 38);
+            this.showLicenseHistoryToolStripMenuItem.Text = "Show License History";
+            this.showLicenseHistoryToolStripMenuItem.Click += new System.EventHandler(this.showLicenseHistoryToolStripMenuItem_Click);
             // 
             // lblLicensesRecords
             // 
@@ -181,30 +210,6 @@
             this.label4.Size = new System.Drawing.Size(101, 20);
             this.label4.TabIndex = 28;
             this.label4.Text = "# Records :";
-            // 
-            // showPersonDetailsToolStripMenuItem
-            // 
-            this.showPersonDetailsToolStripMenuItem.Image = global::DVLDInterfaceLayer.Properties.Resources.information;
-            this.showPersonDetailsToolStripMenuItem.Name = "showPersonDetailsToolStripMenuItem";
-            this.showPersonDetailsToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
-            this.showPersonDetailsToolStripMenuItem.Text = "Show Person Details";
-            this.showPersonDetailsToolStripMenuItem.Click += new System.EventHandler(this.showPersonDetailsToolStripMenuItem_Click);
-            // 
-            // showLicenseDetailsToolStripMenuItem
-            // 
-            this.showLicenseDetailsToolStripMenuItem.Image = global::DVLDInterfaceLayer.Properties.Resources.drivers_license;
-            this.showLicenseDetailsToolStripMenuItem.Name = "showLicenseDetailsToolStripMenuItem";
-            this.showLicenseDetailsToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
-            this.showLicenseDetailsToolStripMenuItem.Text = "Show License Details";
-            this.showLicenseDetailsToolStripMenuItem.Click += new System.EventHandler(this.showLicenseDetailsToolStripMenuItem_Click);
-            // 
-            // showLicenseHistoryToolStripMenuItem
-            // 
-            this.showLicenseHistoryToolStripMenuItem.Image = global::DVLDInterfaceLayer.Properties.Resources.history__2_;
-            this.showLicenseHistoryToolStripMenuItem.Name = "showLicenseHistoryToolStripMenuItem";
-            this.showLicenseHistoryToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
-            this.showLicenseHistoryToolStripMenuItem.Text = "Show License History";
-            this.showLicenseHistoryToolStripMenuItem.Click += new System.EventHandler(this.showLicenseHistoryToolStripMenuItem_Click);
             // 
             // btnClose
             // 
@@ -256,7 +261,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(734, 523);
+            this.ClientSize = new System.Drawing.Size(719, 545);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblLicensesRecords);

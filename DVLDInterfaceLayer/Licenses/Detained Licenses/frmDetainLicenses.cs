@@ -59,6 +59,8 @@ namespace DVLDInterfaceLayer
 
                         ctrlLicenseInfo1.ClearLicenseData();
 
+                        lblLicensesHistory.Enabled = false;
+
                         return;
                     }
 
@@ -74,6 +76,8 @@ namespace DVLDInterfaceLayer
                             MessageBoxIcon.Error);
 
                         ctrlLicenseInfo1.ClearLicenseData();
+
+                        lblLicensesHistory.Enabled = false;
 
                         return;
                     }
@@ -93,6 +97,8 @@ namespace DVLDInterfaceLayer
 
                         ctrlLicenseInfo1.ClearLicenseData();
 
+                        lblLicensesHistory.Enabled = false;
+
                         return;
                     }
 
@@ -109,6 +115,8 @@ namespace DVLDInterfaceLayer
                             MessageBoxIcon.Error);
 
                         ctrlLicenseInfo1.ClearLicenseData();
+
+                        lblLicensesHistory.Enabled = false;
 
                         return;
                     }
@@ -198,6 +206,7 @@ namespace DVLDInterfaceLayer
 
         private void lblLicensesHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
+
             Form frm = new frmLicensecHestory(_LocalLicense.DriverID);
 
             frm.ShowDialog();

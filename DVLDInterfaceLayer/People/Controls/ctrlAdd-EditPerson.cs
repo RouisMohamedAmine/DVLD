@@ -160,7 +160,7 @@ namespace DVLDInterfaceLayer
 
         public void ShowPersonID(int PersonID)
         {
-            lblPersonID.Text=PersonID.ToString();
+            lblPersonID.Text = PersonID.ToString();
         }
         private void ctrlAddEditPerson_Load(object sender, EventArgs e)
         {
@@ -226,6 +226,7 @@ namespace DVLDInterfaceLayer
         }
 
         private string _OldImagePath = "";
+
         private bool _ImageRemoved = false;
 
         public bool IsImageChanged { get; private set; }

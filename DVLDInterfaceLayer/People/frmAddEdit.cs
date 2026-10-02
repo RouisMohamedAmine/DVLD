@@ -21,7 +21,6 @@ namespace DVLDInterfaceLayer
 
         int PersonID;
         clsPerson Person;
-
         public frmAddEdit(int PersonID)
         {
             InitializeComponent();

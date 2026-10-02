@@ -23,8 +23,6 @@ namespace DVLDInterfaceLayer
             tbPeopleFilter.Visible = false;
             cbGender.Visible = false;
 
-            lblPeopleRecords.Text = dataGridView1.RowCount.ToString();
-
         }
 
         enum enFilterMode {ID=0,NationalNO=1,FN=2,SN=3,TN=4,LN=5,
@@ -35,9 +33,8 @@ namespace DVLDInterfaceLayer
         private void frmManagePeople_Load(object sender, EventArgs e)
         {
 
-            dataGridView1.DataSource = DVLD_BuisnessLayer.clsPerson.GetAllPeople();
-
-            
+            dgvMangePeople.DataSource = DVLD_BuisnessLayer.clsPerson.GetAllPeople();
+            lblPeopleRecords.Text = dgvMangePeople.RowCount.ToString();
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -46,12 +43,9 @@ namespace DVLDInterfaceLayer
             {
                 case 0:
 
-                    Refresh();
+                    GetAllPeople();
 
                     HideAllFilters();
-
-
-
 
                     break;
 
@@ -147,39 +141,39 @@ namespace DVLDInterfaceLayer
                 case enFilterMode.ID:
 
                     if (int.TryParse(tbPeopleFilter.Text, out int PersonID))
-                        dataGridView1.DataSource = clsPerson.FilterbyID(PersonID);
+                        dgvMangePeople.DataSource = clsPerson.FilterbyID(PersonID);
 
                     break;
 
                 case enFilterMode.NationalNO:
 
-                    dataGridView1.DataSource = clsPerson.FilterbyNationalNumber(tbPeopleFilter.Text);
+                    dgvMangePeople.DataSource = clsPerson.FilterbyNationalNumber(tbPeopleFilter.Text);
                     break;
 
                 case enFilterMode.FN:
 
-                    dataGridView1.DataSource = clsPerson.FilterbyFirstName(tbPeopleFilter.Text);
+                    dgvMangePeople.DataSource = clsPerson.FilterbyFirstName(tbPeopleFilter.Text);
                     break;
 
                 case enFilterMode.SN:
 
-                    dataGridView1.DataSource = clsPerson.FilterbySecondName(tbPeopleFilter.Text);
+                    dgvMangePeople.DataSource = clsPerson.FilterbySecondName(tbPeopleFilter.Text);
                     break;
 
                 case enFilterMode.TN:
 
-                    dataGridView1.DataSource = clsPerson.FilterbyThirdName(tbPeopleFilter.Text);
+                    dgvMangePeople.DataSource = clsPerson.FilterbyThirdName(tbPeopleFilter.Text);
                     break;
 
                 case enFilterMode.LN:
 
-                    dataGridView1.DataSource = clsPerson.FilterbyLastName(tbPeopleFilter.Text);
+                    dgvMangePeople.DataSource = clsPerson.FilterbyLastName(tbPeopleFilter.Text);
                     break;
 
                 case enFilterMode.Nationality:
 
                    
-                    dataGridView1.DataSource = clsPerson.FilterbyNationality(tbPeopleFilter.Text);
+                    dgvMangePeople.DataSource = clsPerson.FilterbyNationality(tbPeopleFilter.Text);
                     break;
 
                 case enFilterMode.Gender:
@@ -188,24 +182,25 @@ namespace DVLDInterfaceLayer
 
                 case enFilterMode.Phone:
 
-                    dataGridView1.DataSource = clsPerson.FilterbyPhone(tbPeopleFilter.Text);
+                    dgvMangePeople.DataSource = clsPerson.FilterbyPhone(tbPeopleFilter.Text);
                     break;
 
                 case enFilterMode.Email:
 
-                    dataGridView1.DataSource = clsPerson.FilterbyEmail(tbPeopleFilter.Text);
+                    dgvMangePeople.DataSource = clsPerson.FilterbyEmail(tbPeopleFilter.Text);
                     break;
             }
         }
 
         private void GetAllPeople()
         {
-            dataGridView1.DataSource = DVLD_BuisnessLayer.clsPerson.GetAllPeople();
+            dgvMangePeople.DataSource = DVLD_BuisnessLayer.clsPerson.GetAllPeople();
+            lblPeopleRecords.Text = dgvMangePeople.RowCount.ToString();
         }
 
         private void cbGender_SelectedIndexChanged(object sender, EventArgs e)
         {
-            dataGridView1.DataSource = clsPerson.FilterbyGender(cbGender.Text);
+            dgvMangePeople.DataSource = clsPerson.FilterbyGender(cbGender.Text);
         }
 
         private void ShowTextFilter()
@@ -237,11 +232,11 @@ namespace DVLDInterfaceLayer
         {
             if(e.Button == MouseButtons.Right && e.RowIndex >= 0)
             {
-                dataGridView1.ClearSelection();
+                dgvMangePeople.ClearSelection();
 
-                dataGridView1.Rows[e.RowIndex].Selected = true;
+                dgvMangePeople.Rows[e.RowIndex].Selected = true;
 
-                dataGridView1.CurrentCell = dataGridView1.Rows[e.RowIndex].Cells[0];
+                dgvMangePeople.CurrentCell = dgvMangePeople.Rows[e.RowIndex].Cells[0];
 
             }
 
@@ -255,7 +250,7 @@ namespace DVLDInterfaceLayer
 
             if (result == DialogResult.Yes)
             {
-                if (DVLD_BuisnessLayer.clsPerson.Delete(Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value)))
+                if (DVLD_BuisnessLayer.clsPerson.Delete(Convert.ToInt32(dgvMangePeople.CurrentRow.Cells[0].Value)))
                     MessageBox.Show("Person deleted Succesfully", "Succesfull", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 else
                     MessageBox.Show("This Person Could Not be deleted,it may be linked to other records in the System ", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -267,7 +262,7 @@ namespace DVLDInterfaceLayer
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new frmPersonDetails(Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value));
+            Form frm = new frmPersonDetails(Convert.ToInt32(dgvMangePeople.CurrentRow.Cells[0].Value));
 
             frm.ShowDialog();
         }
@@ -302,7 +297,7 @@ namespace DVLDInterfaceLayer
 
         private void editPersonInfoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmAddEdit frm = new frmAddEdit(Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value));
+            frmAddEdit frm = new frmAddEdit(Convert.ToInt32(dgvMangePeople.CurrentRow.Cells[0].Value));
 
             frm.PersonSaved += _ => GetAllPeople();
 
