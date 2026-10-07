@@ -18,7 +18,12 @@ namespace DVLDInterfaceLayer
             InitializeComponent();
         }
 
-        public int PersonID { get; private set; }
+        public int PersonID { get; set; }
+
+        public void ShowPersonID(int PersonID)
+        {
+            lblPersonID.Text = PersonID.ToString();
+        }
 
         public void LoadPersonDetails(int PersonID)
         {
@@ -52,5 +57,24 @@ namespace DVLDInterfaceLayer
                     : Properties.Resources.worker__1_;
             }
         }
+
+        public void ResetPersonInfo()
+        {
+            this.PersonID = -1;
+
+            lblPersonID.Text = "[N/A]";
+            lblName.Text = "[N/A]";
+            lblNationalNo.Text = "[N/A]";
+            lblGender.Text = "[N/A]";
+            lblDateofBirth.Text = "[N/A]";
+            lblNationality.Text = "Algeria";
+            lblAddress.Text = "[N/A]";
+            lblEmail.Text = "[N/A]";
+            lblPhone.Text = "[N/A]";
+
+            pbPersonImage.Image = Properties.Resources.unknown_person;
+
+            }
+        }
+
     }
-}

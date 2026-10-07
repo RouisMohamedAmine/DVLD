@@ -44,8 +44,10 @@
             this.ctrlShowDetails1.Location = new System.Drawing.Point(3, 88);
             this.ctrlShowDetails1.Margin = new System.Windows.Forms.Padding(5);
             this.ctrlShowDetails1.Name = "ctrlShowDetails1";
+            this.ctrlShowDetails1.PersonID = 0;
             this.ctrlShowDetails1.Size = new System.Drawing.Size(638, 293);
             this.ctrlShowDetails1.TabIndex = 10;
+            this.ctrlShowDetails1.Load += new System.EventHandler(this.ctrlShowDetails1_Load);
             // 
             // panel1
             // 
@@ -129,13 +131,13 @@
             this.cbFindPerson.TabIndex = 3;
             this.cbFindPerson.SelectedIndexChanged += new System.EventHandler(this.cbFindPerson_SelectedIndexChanged);
             // 
-            // ctrlUserPersonalInfo
+            // ctrlPersonalInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.ctrlShowDetails1);
-            this.Name = "ctrlUserPersonalInfo";
+            this.Name = "ctrlPersonalInfo";
             this.Size = new System.Drawing.Size(650, 400);
             this.Load += new System.EventHandler(this.ctrlUserPersonalInfo_Load);
             this.panel1.ResumeLayout(false);

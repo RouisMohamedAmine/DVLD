@@ -299,7 +299,7 @@ namespace DVLDInterfaceLayer
         {
             frmAddEdit frm = new frmAddEdit(Convert.ToInt32(dgvMangePeople.CurrentRow.Cells[0].Value));
 
-            frm.PersonSaved += _ => GetAllPeople();
+            frm.PersonSaved +=_=> GetAllPeople();
 
             frm.ShowDialog();
         }

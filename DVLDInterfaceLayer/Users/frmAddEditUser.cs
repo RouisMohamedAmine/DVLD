@@ -52,8 +52,16 @@ namespace DVLDInterfaceLayer
         private void SearchUser()
         {
             lblEditPerson.Enabled = true;
+            btnNext.Enabled = true;
 
-            if (ctrlUserPersonalInfo1.IsHasUser)
+            if (ctrlUserPersonalInfo1.SelectedPersonID == -1)
+            {
+                btnSave.Enabled = false;
+                lblEditPerson.Enabled = false;
+                btnNext.Enabled = false;
+            }
+
+            else if (ctrlUserPersonalInfo1.IsHasUser)
             {
                 MessageBox.Show(
                     "This person already has a user account.",
@@ -61,7 +69,10 @@ namespace DVLDInterfaceLayer
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
 
+                btnNext.Enabled = false;
                 btnSave.Enabled = false;
+
+                return;
 
             }
 
@@ -72,8 +83,7 @@ namespace DVLDInterfaceLayer
 
         private void lblEditPerson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            _User = clsUser.FindUserbyPersonID(ctrlUserPersonalInfo1.SelectedPersonID);
-            Form frm = new frmAddEdit(_User.PersonID);
+            Form frm = new frmAddEdit(ctrlUserPersonalInfo1.SelectedPersonID);
             frm.ShowDialog();
 
         }
@@ -134,7 +144,6 @@ namespace DVLDInterfaceLayer
             if (result != DialogResult.Yes)
                 return;
 
-            // Validation
             if (string.IsNullOrWhiteSpace(tbUserName.Text))
             {
                 MessageBox.Show("Username is required.");
@@ -168,6 +177,9 @@ namespace DVLDInterfaceLayer
             if (_User.SaveUser())
             {
                 _IsSaved = true;
+
+                lblUserID.Text = _User.UserID.ToString();
+
                 _Mode = enMode.Update;
 
                 MessageBox.Show(
@@ -176,7 +188,7 @@ namespace DVLDInterfaceLayer
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                Refresh();
+               
             }
             else
             {
@@ -253,6 +265,11 @@ namespace DVLDInterfaceLayer
                 if (result == DialogResult.No)
                     e.Cancel = true;
             }
+        }
+
+        private void ctrlUserPersonalInfo1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

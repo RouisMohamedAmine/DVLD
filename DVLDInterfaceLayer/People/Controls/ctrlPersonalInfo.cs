@@ -35,6 +35,11 @@ namespace DVLDInterfaceLayer
                 return ctrlShowDetails1.PersonID;
             }
 
+            set
+            {
+                ctrlShowDetails1.PersonID = value;
+            }
+
         }
 
         public void PanelDesabled()
@@ -94,6 +99,9 @@ namespace DVLDInterfaceLayer
                     {
                         MessageBox.Show("Person With ID. : " + tbFindPerson.Text + " Does not Exist in The System", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                        ctrlShowDetails1.ResetPersonInfo();
+
                     }
 
                     break;
@@ -112,7 +120,7 @@ namespace DVLDInterfaceLayer
                     else
                     {
                         MessageBox.Show("Person With Natonal No. : " + tbFindPerson.Text + " Does not Exist in The System", "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
 
                     break;
@@ -122,7 +130,6 @@ namespace DVLDInterfaceLayer
             if (clsUser.FindUserbyPersonID(ctrlShowDetails1.PersonID) != null)
             {
                 IsHasUser = true;
-
             }
 
             else
@@ -134,7 +141,9 @@ namespace DVLDInterfaceLayer
 
         private void btnAddPerson_Click(object sender, EventArgs e)
         {
-            Form frm = new frmAddEdit(-1);
+            frmAddEdit frm = new frmAddEdit(-1);
+
+            frm.PersonSaved += _ => ctrlShowDetails1.ShowPersonID(SelectedPersonID);
 
             frm.ShowDialog();
         }
@@ -142,6 +151,11 @@ namespace DVLDInterfaceLayer
         private void ctrlUserPersonalInfo_Load(object sender, EventArgs e)
         {
              
+        }
+
+        private void ctrlShowDetails1_Load(object sender, EventArgs e)
+        {
+            
         }
     }
 }

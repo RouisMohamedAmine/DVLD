@@ -34,7 +34,6 @@
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPersonalinfo = new System.Windows.Forms.TabPage();
             this.lblEditPerson = new System.Windows.Forms.LinkLabel();
-            this.ctrlUserPersonalInfo1 = new DVLDInterfaceLayer.ctrlPersonalInfo();
             this.btnNext = new System.Windows.Forms.Button();
             this.tabLogininfo = new System.Windows.Forms.TabPage();
             this.tbUserName = new System.Windows.Forms.TextBox();
@@ -53,6 +52,7 @@
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
+            this.ctrlUserPersonalInfo1 = new DVLDInterfaceLayer.ctrlPersonalInfo();
             this.tabControl1.SuspendLayout();
             this.tabPersonalinfo.SuspendLayout();
             this.tabLogininfo.SuspendLayout();
@@ -77,7 +77,7 @@
             // 
             this.tabControl1.Controls.Add(this.tabPersonalinfo);
             this.tabControl1.Controls.Add(this.tabLogininfo);
-            this.tabControl1.Location = new System.Drawing.Point(12, 66);
+            this.tabControl1.Location = new System.Drawing.Point(12, 59);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(687, 481);
@@ -90,7 +90,7 @@
             this.tabPersonalinfo.Controls.Add(this.btnNext);
             this.tabPersonalinfo.Location = new System.Drawing.Point(4, 22);
             this.tabPersonalinfo.Name = "tabPersonalinfo";
-            this.tabPersonalinfo.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabPersonalinfo.Padding = new System.Windows.Forms.Padding(3);
             this.tabPersonalinfo.Size = new System.Drawing.Size(679, 455);
             this.tabPersonalinfo.TabIndex = 0;
             this.tabPersonalinfo.Text = "Personal Info";
@@ -106,14 +106,6 @@
             this.lblEditPerson.TabStop = true;
             this.lblEditPerson.Text = "Edit Person ";
             this.lblEditPerson.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lblEditPerson_LinkClicked);
-            // 
-            // ctrlUserPersonalInfo1
-            // 
-            this.ctrlUserPersonalInfo1.Location = new System.Drawing.Point(0, 0);
-            this.ctrlUserPersonalInfo1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
-            this.ctrlUserPersonalInfo1.Name = "ctrlUserPersonalInfo1";
-            this.ctrlUserPersonalInfo1.Size = new System.Drawing.Size(679, 411);
-            this.ctrlUserPersonalInfo1.TabIndex = 0;
             // 
             // btnNext
             // 
@@ -151,7 +143,7 @@
             this.tabLogininfo.Controls.Add(this.pictureBox3);
             this.tabLogininfo.Location = new System.Drawing.Point(4, 22);
             this.tabLogininfo.Name = "tabLogininfo";
-            this.tabLogininfo.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabLogininfo.Padding = new System.Windows.Forms.Padding(3);
             this.tabLogininfo.Size = new System.Drawing.Size(679, 455);
             this.tabLogininfo.TabIndex = 1;
             this.tabLogininfo.Text = "Login Info";
@@ -161,7 +153,7 @@
             // 
             this.tbUserName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbUserName.Location = new System.Drawing.Point(264, 153);
-            this.tbUserName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbUserName.Margin = new System.Windows.Forms.Padding(2);
             this.tbUserName.Name = "tbUserName";
             this.tbUserName.Size = new System.Drawing.Size(204, 20);
             this.tbUserName.TabIndex = 75;
@@ -331,11 +323,21 @@
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
+            // ctrlUserPersonalInfo1
+            // 
+            this.ctrlUserPersonalInfo1.Location = new System.Drawing.Point(0, 0);
+            this.ctrlUserPersonalInfo1.Margin = new System.Windows.Forms.Padding(6);
+            this.ctrlUserPersonalInfo1.Name = "ctrlUserPersonalInfo1";
+            this.ctrlUserPersonalInfo1.SelectedPersonID = 0;
+            this.ctrlUserPersonalInfo1.Size = new System.Drawing.Size(679, 411);
+            this.ctrlUserPersonalInfo1.TabIndex = 0;
+            this.ctrlUserPersonalInfo1.Load += new System.EventHandler(this.ctrlUserPersonalInfo1_Load);
+            // 
             // frmAddEditUser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(713, 552);
+            this.ClientSize = new System.Drawing.Size(713, 591);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.tabControl1);

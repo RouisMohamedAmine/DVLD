@@ -35,6 +35,7 @@ namespace DVLDInterfaceLayer
         private void UsersRefresh()
         {
             dataGridView2.DataSource = DVLD_BuisnessLayer.clsUser.GetAllUsers();
+            lblUsersRecords.Text = dataGridView2.RowCount.ToString();
         }
 
         private void ShowTextFilter()
@@ -210,12 +211,16 @@ namespace DVLDInterfaceLayer
             Form frm = new frmAddEditUser(-1);
             frm.ShowDialog();
 
+            UsersRefresh();
+
         }
 
         private void addNewPersonToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Form frm = new frmAddEditUser(-1);
             frm.ShowDialog();
+
+            UsersRefresh();
         }
 
         private void editPersonInfoToolStripMenuItem_Click(object sender, EventArgs e)
@@ -223,6 +228,8 @@ namespace DVLDInterfaceLayer
             Form frm = new frmAddEditUser(Convert.ToInt32(dataGridView2.CurrentRow.Cells[0].Value));
 
             frm.ShowDialog();
+
+            UsersRefresh();
         }
 
         private void frmManageUsers_FormClosing(object sender, FormClosingEventArgs e)

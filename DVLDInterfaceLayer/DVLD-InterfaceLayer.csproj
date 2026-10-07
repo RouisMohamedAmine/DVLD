@@ -252,12 +252,6 @@
     <Compile Include="People\Controls\ctrlShowDetails.Designer.cs">
       <DependentUpon>ctrlShowDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="People\Controls\ctrlAdd-EditPerson.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="People\Controls\ctrlAdd-EditPerson.Designer.cs">
-      <DependentUpon>ctrlAdd-EditPerson.cs</DependentUpon>
-    </Compile>
     <Compile Include="Users\ctrlShowUserDetails.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -306,9 +300,6 @@
     <Compile Include="Applications\Release Detained License\ctrlReleaseApplicationInfo.Designer.cs">
       <DependentUpon>ctrlReleaseApplicationInfo.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="People\Controls\ctrlAdd-EditPerson.resx">
-      <DependentUpon>ctrlAdd-EditPerson.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Applications\Application Types\ctrlApplicationDetails.resx">
       <DependentUpon>ctrlApplicationDetails.cs</DependentUpon>
     </EmbeddedResource>

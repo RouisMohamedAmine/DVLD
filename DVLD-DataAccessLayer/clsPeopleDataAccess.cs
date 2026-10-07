@@ -134,6 +134,8 @@ namespace DVLD_DataAccessLayer
 
             SqlCommand command = new SqlCommand(query, connection);
 
+            command.Parameters.AddWithValue("@PersonID", PersonID);
+
             command.Parameters.AddWithValue("@NationalNumber", NationalNumber);
             command.Parameters.AddWithValue("@FirstName", FirstName);
 
