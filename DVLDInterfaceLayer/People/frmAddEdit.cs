@@ -363,9 +363,9 @@ namespace DVLDInterfaceLayer
 
                 _IsSaved = true;
 
-                lblPersonID.Text = PersonID.ToString();
+                lblPersonID.Text = Person.PersonID.ToString();
 
-                PersonSaved?.Invoke(PersonID);
+                PersonSaved?.Invoke(Person.PersonID);
 
                 lblPersonID.Text = Person.PersonID.ToString();
 
@@ -400,12 +400,14 @@ namespace DVLDInterfaceLayer
 
         private void rbMale_CheckedChanged(object sender, EventArgs e)
         {
-            pbPersonImage.Image = Properties.Resources.worker__1_;
+            if (pbPersonImage.ImageLocation == null)
+                pbPersonImage.Image = Properties.Resources.worker__1_;
         }
 
         private void rbFemale_CheckedChanged(object sender, EventArgs e)
         {
-            pbPersonImage.Image = Properties.Resources.Female__2_;
+            if (pbPersonImage.ImageLocation == null)
+                pbPersonImage.Image = Properties.Resources.Female__2_;
         }
     }
 }

@@ -124,45 +124,57 @@ namespace DVLD_DataAccessLayer
             return IsFound;
         }
 
-        public static bool FindbyUserName(string UserName, ref int UserID, ref int PersonID, ref string Password, ref bool IsActive)
+        public static bool GetUserInfoByUsernameAndPassword(string UserName, string Password,
+      ref int UserID, ref int PersonID, ref bool IsActive)
         {
-            bool IsFound = false;
+            bool isFound = false;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM Users WHERE UserName = @UserName";
+            string query = "SELECT * FROM Users WHERE Username = @Username and Password=@Password;";
 
             SqlCommand command = new SqlCommand(query, connection);
 
-            command.Parameters.AddWithValue("@UserName", UserName);
+            command.Parameters.AddWithValue("@Username", UserName);
+            command.Parameters.AddWithValue("@Password", Password);
+
 
             try
             {
                 connection.Open();
-
                 SqlDataReader reader = command.ExecuteReader();
 
                 if (reader.Read())
                 {
-                    IsFound = true;
-
+                    isFound = true;
                     UserID = (int)reader["UserID"];
                     PersonID = (int)reader["PersonID"];
+                    UserName = (string)reader["UserName"];
                     Password = (string)reader["Password"];
                     IsActive = (bool)reader["IsActive"];
 
+
                 }
+                else
+                {
+                    isFound = false;
+                }
+
+                reader.Close();
+
+
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.Message);
+
+                isFound = false;
             }
             finally
             {
                 connection.Close();
             }
 
-            return IsFound;
+            return isFound;
         }
 
         public static bool FindUserByPersonID(int PersonID, ref int UserID,ref string UserName, ref string Password, ref bool IsActive)

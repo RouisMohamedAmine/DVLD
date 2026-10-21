@@ -143,19 +143,9 @@ namespace DVLDInterfaceLayer
         {
             frmAddEdit frm = new frmAddEdit(-1);
 
-            frm.PersonSaved += _ => ctrlShowDetails1.ShowPersonID(SelectedPersonID);
+            frm.PersonSaved += ctrlShowDetails1.LoadPersonDetails;
 
             frm.ShowDialog();
-        }
-
-        private void ctrlUserPersonalInfo_Load(object sender, EventArgs e)
-        {
-             
-        }
-
-        private void ctrlShowDetails1_Load(object sender, EventArgs e)
-        {
-            
         }
     }
 }

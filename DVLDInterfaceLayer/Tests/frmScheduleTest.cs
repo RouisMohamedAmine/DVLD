@@ -19,6 +19,8 @@ namespace DVLDInterfaceLayer
         private int _LocalDrivingLicenseID;
         private int _CreatedByUserID;
 
+        private bool IsRetake;
+
         enum enMode { AddNew = 0,Update = 1,Retake = 2};
         private enMode _Mode;
         public frmScheduleTest(int TestAppointmentID, int LocalDrivingLicenseID,int TestTypeID,int CreatedByUserID,bool IsRetake)
@@ -29,6 +31,8 @@ namespace DVLDInterfaceLayer
             _LocalDrivingLicenseID = LocalDrivingLicenseID;
             _TestTypeID = TestTypeID;
             _CreatedByUserID = CreatedByUserID;
+
+            this.IsRetake = IsRetake;
 
             if (_TestAppointmentID != -1)
                 _Mode = enMode.Update;
@@ -101,7 +105,7 @@ namespace DVLDInterfaceLayer
 
             clsApplicationTypes Retake = clsApplicationTypes.FindbyID(7);
 
-            lblRTestAppID.Text = Retake.Fees.ToString();
+            lblRAppFees.Text = Retake.Fees.ToString();
 
             if (Type == null)
                 return;
@@ -134,8 +138,6 @@ namespace DVLDInterfaceLayer
                     lblFormTitle.Text = "Schedule " + TestTitle;
                     dtpDate.Value = DateTime.Now;
 
-                    //btnSave.Text = "Schedule";
-                    //RetakeTest Logic
 
                     break;
 
@@ -144,11 +146,19 @@ namespace DVLDInterfaceLayer
 
                     clsTestAppointments Appointment = clsTestAppointments.FindAppointmentByID(_TestAppointmentID);
 
+
                     if (Appointment == null)
                     {
-                        MessageBox.Show("Appointment not Found","Error",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                        MessageBox.Show("Appointment not Found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
+
+                    if (IsRetake == true)
+                    {
+                        lblRTestAppID.Text = Appointment.TestAppointmentAppID.ToString();
+                        gbRetakeTest.Enabled = true;
+                    }
+
 
                     if (Appointment.IsLocked)
                     {
@@ -164,13 +174,11 @@ namespace DVLDInterfaceLayer
 
                         dtpDate.Value = Appointment.AppointemtDate;
 
-                    //btnSave.Text = "Reschedule";
-                    //RetakeTest Logic
-
                     break;
 
                 case enMode.Retake:
 
+                    IsRetake = true;
                     lblFormTitle.Text = "Schedule Retake" + TestTitle;
                     gbRetakeTest.Enabled = true;
                     return;
@@ -228,7 +236,7 @@ namespace DVLDInterfaceLayer
                 if (LocalLicense == null)
                     return;
 
-                clsApplications OriginalApplication=clsApplications.FindApplicationByID(LocalLicense.ApplicationID);
+                clsApplications OriginalApplication = clsApplications.FindApplicationByID(LocalLicense.ApplicationID);
 
                 if(OriginalApplication == null) 
                     return;

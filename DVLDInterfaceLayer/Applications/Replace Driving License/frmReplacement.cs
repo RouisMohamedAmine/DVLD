@@ -236,7 +236,7 @@ namespace DVLDInterfaceLayer
 
             NewLicense.LicenseClassID = _LocalLicense.LicenseClassID;
 
-            NewLicense.IssueDate = DateTime.Now;
+            NewLicense.IssueDate = _LocalLicense.IssueDate;
 
             NewLicense.IssueReason = rbLost.Checked ? (int)enIssueReason.ReplacementForLost 
                 : (int)enIssueReason.ReplacementForDamaged;

@@ -14,7 +14,6 @@ namespace DVLDInterfaceLayer
 {
     public partial class frmManageLocalDrivingLicense : Form
     {
-        private int _UserID;
         public frmManageLocalDrivingLicense()
         {
             InitializeComponent();
@@ -25,7 +24,6 @@ namespace DVLDInterfaceLayer
             tbFilter.Visible = false;
             cbStatus.Visible = false;
 
-            _UserID = clsGlobal.CurrentUser.UserID;
         }
 
         enum enFilterMode
@@ -37,24 +35,26 @@ namespace DVLDInterfaceLayer
 
         private void frmManageLocalDrivingLicense_Load(object sender, EventArgs e)
         {
-            dataGridView5.DataSource = DVLD_BuisnessLayer.clsLocalDrivingLicenceApp.GetAllLocalLicenses();
+            dgvLocalLicenseApps.DataSource = DVLD_BuisnessLayer.clsLocalDrivingLicenceApp.GetAllLocalLicenses();
 
-            dataGridView5.Columns[0].FillWeight = 60;
-            dataGridView5.Columns[1].FillWeight = 230;
-            dataGridView5.Columns[2].FillWeight = 60;
-            dataGridView5.Columns[3].FillWeight = 230;
-            dataGridView5.Columns[4].FillWeight = 120;
-            dataGridView5.Columns[5].FillWeight = 50;
-            dataGridView5.Columns[6].FillWeight = 100;
+            dgvLocalLicenseApps.Columns[0].FillWeight = 60;
+            dgvLocalLicenseApps.Columns[1].FillWeight = 230;
+            dgvLocalLicenseApps.Columns[2].FillWeight = 60;
+            dgvLocalLicenseApps.Columns[3].FillWeight = 230;
+            dgvLocalLicenseApps.Columns[4].FillWeight = 120;
+            dgvLocalLicenseApps.Columns[5].FillWeight = 50;
+            dgvLocalLicenseApps.Columns[6].FillWeight = 100;
 
-            lblPeopleRecords.Text = dataGridView5.RowCount.ToString();
+            lblPeopleRecords.Text = dgvLocalLicenseApps.RowCount.ToString();
 
-      
         }
 
         private void RefreshTable()
         {
-            dataGridView5.DataSource = DVLD_BuisnessLayer.clsLocalDrivingLicenceApp.GetAllLocalLicenses();
+            dgvLocalLicenseApps.DataSource = DVLD_BuisnessLayer.clsLocalDrivingLicenceApp.GetAllLocalLicenses();
+
+            lblPeopleRecords.Text = dgvLocalLicenseApps.RowCount.ToString();
+
         }
 
 
@@ -64,6 +64,7 @@ namespace DVLDInterfaceLayer
             frmNewLocalDrivingLicenceApplication frm = new frmNewLocalDrivingLicenceApplication(-1);
 
             frm.NewLocalLicenseSave += RefreshTable;
+
             frm.ShowDialog();
 
 
@@ -136,7 +137,7 @@ namespace DVLDInterfaceLayer
 
         private void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
-            dataGridView5.DataSource = clsLocalDrivingLicenceApp.FilterbyStatus(cbStatus.Text);
+            dgvLocalLicenseApps.DataSource = clsLocalDrivingLicenceApp.FilterbyStatus(cbStatus.Text);
         }
 
         private void tbFilter_TextChanged(object sender, EventArgs e)
@@ -146,47 +147,44 @@ namespace DVLDInterfaceLayer
                 case enFilterMode.ID:
 
                     if (int.TryParse(tbFilter.Text, out int ID))
-                        dataGridView5.DataSource = clsLocalDrivingLicenceApp.FilterbyID(ID);
+                        dgvLocalLicenseApps.DataSource = clsLocalDrivingLicenceApp.FilterbyID(ID);
 
                     break;
 
                 case enFilterMode.NationalNO:
 
-                    dataGridView5.DataSource = clsLocalDrivingLicenceApp.FilterbyNationalNumber(tbFilter.Text);
+                    dgvLocalLicenseApps.DataSource = clsLocalDrivingLicenceApp.FilterbyNationalNumber(tbFilter.Text);
                     break;
 
                 case enFilterMode.FN:
 
-                    dataGridView5.DataSource = clsLocalDrivingLicenceApp.FilterbyFullName(tbFilter.Text);
+                    dgvLocalLicenseApps.DataSource = clsLocalDrivingLicenceApp.FilterbyFullName(tbFilter.Text);
                     break;
             }
         }
 
-        private void dataGridView5_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        private void dgvLocalLicenseApps_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
             {
-                dataGridView5.ClearSelection();
+                dgvLocalLicenseApps.ClearSelection();
 
-                dataGridView5.Rows[e.RowIndex].Selected = true;
+                dgvLocalLicenseApps.Rows[e.RowIndex].Selected = true;
 
-                dataGridView5.CurrentCell = dataGridView5.Rows[e.RowIndex].Cells[0];
+                dgvLocalLicenseApps.CurrentCell = dgvLocalLicenseApps.Rows[e.RowIndex].Cells[0];
 
                 UpdateApplicationActions();
 
             }
         }
 
-        private void addNewPersonToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void editLicenseAppToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            clsUser User = clsUser.FindbyID(_UserID);
+            clsUser User = clsUser.FindbyID(clsGlobal.CurrentUser.UserID);
 
-            Form frm = new frmNewLocalDrivingLicenceApplication(Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value));
+            frmNewLocalDrivingLicenceApplication frm = new frmNewLocalDrivingLicenceApplication(Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value));
+
+            frm.NewLocalLicenseSave += RefreshTable;
 
             frm.ShowDialog();
         }
@@ -200,7 +198,7 @@ namespace DVLDInterfaceLayer
 
             if (result == DialogResult.Yes)
             {
-                LocalDrivingLicence = clsLocalDrivingLicenceApp.FindByID((Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value)));
+                LocalDrivingLicence = clsLocalDrivingLicenceApp.FindByID((Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value)));
 
                 if (DVLD_BuisnessLayer.clsApplications.CancelApplication(LocalDrivingLicence.ApplicationID))
                 {
@@ -214,12 +212,13 @@ namespace DVLDInterfaceLayer
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new frmShowApplicationDetails(Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value));
+            Form frm = new frmShowApplicationDetails(Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value));
             frm.ShowDialog();
         }
 
         private void deletePersonToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
             DialogResult result = MessageBox.Show("Are you sure you want to delete this Application?", "Confirm Delete",
                                         MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
@@ -227,7 +226,7 @@ namespace DVLDInterfaceLayer
 
             if (result == DialogResult.Yes)
             {
-                LocalDrivingLicence = clsLocalDrivingLicenceApp.FindByID((Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value)));
+                LocalDrivingLicence = clsLocalDrivingLicenceApp.FindByID((Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value)));
 
                 if (DVLD_BuisnessLayer.clsLocalDrivingLicenceApp.DeleteLocalLicenseApp(LocalDrivingLicence.ID))
                 {
@@ -262,7 +261,7 @@ namespace DVLDInterfaceLayer
 
         private void UpdateTestsState()
         {
-            int LocalDrivingLicenseID = Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value);
+            int LocalDrivingLicenseID = Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value);
 
             ScheduleTestsToolStripMenuItem.Enabled = true;
             scheduleVisionTestToolStripMenuItem.Enabled = true;
@@ -321,7 +320,7 @@ namespace DVLDInterfaceLayer
             ResetApplicationActions();
             UpdateTestsState();
 
-            int LocalDrivingLicenseID = Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value);
+            int LocalDrivingLicenseID = Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value);
 
             clsLocalDrivingLicenceApp LocalDrivingLicenseApp = clsLocalDrivingLicenceApp.FindByID(LocalDrivingLicenseID);
 
@@ -356,9 +355,9 @@ namespace DVLDInterfaceLayer
         private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
         { 
 
-            int LocalDrivingLicenseID = Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value);
+            int LocalDrivingLicenseID = Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value);
 
-            frmTestAppointment frm = new frmTestAppointment(LocalDrivingLicenseID,1,_UserID);
+            frmTestAppointment frm = new frmTestAppointment(LocalDrivingLicenseID,1, clsGlobal.CurrentUser.UserID);
 
             frm.AppointmentsUpdated += RefreshTable;
 
@@ -369,9 +368,9 @@ namespace DVLDInterfaceLayer
 
         private void scheduleWritenTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int LocalDrivingLicenseID = Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value);
+            int LocalDrivingLicenseID = Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value);
 
-            frmTestAppointment frm = new frmTestAppointment(LocalDrivingLicenseID, 2 , _UserID);
+            frmTestAppointment frm = new frmTestAppointment(LocalDrivingLicenseID, 2 , clsGlobal.CurrentUser.UserID);
 
             frm.AppointmentsUpdated += RefreshTable;
 
@@ -382,9 +381,9 @@ namespace DVLDInterfaceLayer
 
         private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int LocalDrivingLicenseID = Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value);
+            int LocalDrivingLicenseID = Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value);
 
-            frmTestAppointment frm = new frmTestAppointment(LocalDrivingLicenseID, 3, _UserID);
+            frmTestAppointment frm = new frmTestAppointment(LocalDrivingLicenseID, 3, clsGlobal.CurrentUser.UserID);
 
             frm.AppointmentsUpdated += RefreshTable;
 
@@ -394,7 +393,7 @@ namespace DVLDInterfaceLayer
 
         private void IssueDLToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int LocalDrivingLicenseID = Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value);
+            int LocalDrivingLicenseID = Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value);
 
             frmIssueFirstTime frm = new frmIssueFirstTime(LocalDrivingLicenseID);
 
@@ -410,7 +409,7 @@ namespace DVLDInterfaceLayer
 
         private void showLicensesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            clsLocalDrivingLicenceApp localDrivingLicenceApp = clsLocalDrivingLicenceApp.FindByID(Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value));
+            clsLocalDrivingLicenceApp localDrivingLicenceApp = clsLocalDrivingLicenceApp.FindByID(Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value));
 
             clsLocalLicenses License = clsLocalLicenses.FindByAppID(localDrivingLicenceApp.ApplicationID);
 
@@ -423,19 +422,22 @@ namespace DVLDInterfaceLayer
         {
             clsLocalDrivingLicenceApp localDrivingLicenceApp =
                 clsLocalDrivingLicenceApp.FindByID(
-                    Convert.ToInt32(dataGridView5.CurrentRow.Cells[0].Value));
+                    Convert.ToInt32(dgvLocalLicenseApps.CurrentRow.Cells[0].Value));
 
             clsLocalLicenses LocalLicense =
                 clsLocalLicenses.FindByAppID(
                     localDrivingLicenceApp.ApplicationID);
 
             if (LocalLicense == null)
-                return;
+                MessageBox.Show("Tis Person does not have any Licence History  ", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-            Form frm =
+            return;
+
+            frmLicensecHestory frm =
                 new frmLicensecHestory(LocalLicense.DriverID);
 
             frm.ShowDialog();
         }
+
     }
     }

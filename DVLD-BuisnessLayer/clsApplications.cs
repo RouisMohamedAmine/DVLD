@@ -105,7 +105,7 @@ namespace DVLD_BuisnessLayer
             double PaidFees = 0;
 
 
-            if (DVLD_DataAccessLayer.clsApplicationsDataAccess.FindbyPersonID(ApplicantPersonID , ref AppID, ref CreatedByUserID, ref AppTypeID,
+            if (!DVLD_DataAccessLayer.clsApplicationsDataAccess.FindbyPersonID(ApplicantPersonID , ref AppID, ref CreatedByUserID, ref AppTypeID,
                ref AppDate, ref LastStatusDate, ref Appstatus, ref PaidFees))
                 return null;
 

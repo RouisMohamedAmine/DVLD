@@ -16,28 +16,25 @@ namespace DVLDInterfaceLayer
     public partial class frmNewLocalDrivingLicenceApplication : Form
     {
         public enum enMode { AddNew = 0, Update = 1 };
-        enMode _Mode;
 
-        private clsUser _User;
+       private enMode _Mode;
 
         private clsApplications _Application;
 
         private clsApplicationTypes _ApplicationType;
 
-        private clsLocalDrivingLicenceApp _LocalLicense;
+        private clsLocalDrivingLicenceApp _LocalLicenseApp;
 
-       private int _LocalDrivingLicenseID;
+        private int _LocalDrivingLicenseAppID = -1;
 
         bool _IsSaved = false;
         public frmNewLocalDrivingLicenceApplication(int LocalDrivingLicenseID)
         {
             InitializeComponent();
 
-            _User = clsGlobal.CurrentUser;
+            _LocalDrivingLicenseAppID = LocalDrivingLicenseID;
 
-            _LocalDrivingLicenseID = LocalDrivingLicenseID;
-
-            if (_LocalDrivingLicenseID == -1)
+            if (_LocalDrivingLicenseAppID == -1)
 
                 _Mode = enMode.AddNew;
 
@@ -63,8 +60,7 @@ namespace DVLDInterfaceLayer
 
         private void lblEditPerson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            _User = clsUser.FindUserbyPersonID(ctrlPersonalInfo1.SelectedPersonID);
-            Form frm = new frmAddEdit(_User.PersonID);
+            Form frm = new frmAddEdit(ctrlPersonalInfo1.SelectedPersonID);
             frm.ShowDialog();
         }
 
@@ -79,7 +75,7 @@ namespace DVLDInterfaceLayer
                 ctrlPersonalInfo1.PanelEnabled();
 
                 _Application = new clsApplications();
-                _LocalLicense = new clsLocalDrivingLicenceApp();
+                _LocalLicenseApp = new clsLocalDrivingLicenceApp();
 
 
             }
@@ -91,12 +87,17 @@ namespace DVLDInterfaceLayer
 
                 lblEditPerson.Enabled = true;
 
-                _LocalLicense = clsLocalDrivingLicenceApp.FindByID(_LocalDrivingLicenseID);
+                _LocalLicenseApp = clsLocalDrivingLicenceApp.FindByID(_LocalDrivingLicenseAppID);
 
-                _Application = clsApplications.FindApplicationByID(_LocalLicense.ApplicationID);
+                if (_LocalLicenseApp == null)
+                {
+                    MessageBox.Show("No Application with ID = " + _LocalDrivingLicenseAppID, "Application Not Found", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    this.Close();
 
+                    return;
+                }
 
-                ctrlPersonalInfo1.LoadPersonDetails(_Application.ApplicantPersonID);
+                ctrlPersonalInfo1.LoadPersonDetails(_LocalLicenseApp.Application.ApplicantPersonID);
 
                 LoadApplicationInfo();
             }
@@ -132,7 +133,7 @@ namespace DVLDInterfaceLayer
 
             lblFees.Text = _ApplicationType.Fees.ToString();
 
-            lblUser.Text = _User.UserName;
+            lblUser.Text = clsGlobal.CurrentUser.UserName;
 
         }
 
@@ -146,14 +147,14 @@ namespace DVLDInterfaceLayer
 
             Application.PaidFees = Convert.ToDouble(lblFees.Text);
 
-            Application.CreatedByUserID = _User.UserID;
+            Application.CreatedByUserID = clsGlobal.CurrentUser.UserID;
 
-            Application.AppTypeID = (int)clsApplications.enApplicationType.NewLocalDrivingLicense;
+            Application.AppTypeID = _ApplicationType.ID;
 
             Application.AppStatus = (int)clsApplications.enApplicationStatus.New;
 
         }
-
+        
         public void FillLocalDrivingLicenseObject(clsLocalDrivingLicenceApp LocalLicense,int licenceClassID)
         {
             LocalLicense.ApplicationID = _Application.AppID;
@@ -171,15 +172,15 @@ namespace DVLDInterfaceLayer
 
         private void LoadApplicationInfo()
         {
-            _LocalLicense = clsLocalDrivingLicenceApp.FindByID(_LocalDrivingLicenseID);
-            _Application = clsApplications.FindApplicationByID(_LocalLicense.ApplicationID);
+            _LocalLicenseApp = clsLocalDrivingLicenceApp.FindByID(_LocalDrivingLicenseAppID);
+            _Application = clsApplications.FindApplicationByID(_LocalLicenseApp.ApplicationID);
 
-            lblID.Text = _Application.AppID.ToString();
+            lblID.Text = _LocalDrivingLicenseAppID.ToString();
 
             lblAppDate.Text =
                 _Application.AppDate.ToShortDateString();
 
-            cbLicenceClass.SelectedIndex = cbLicenceClass.FindString(clsLicenceClasses.FindClassByID(_LocalLicense.LicenseClassID).Name);
+            cbLicenceClass.SelectedIndex = cbLicenceClass.FindString(clsLicenceClasses.FindClassByID(_LocalLicenseApp.LicenseClassID).Name);
 
             lblFees.Text =
                 _Application.PaidFees.ToString("0.00");
@@ -200,30 +201,42 @@ namespace DVLDInterfaceLayer
             clsLicenceClasses licenceClass =
                 clsLicenceClasses.FindClassByName(cbLicenceClass.Text);
 
-            FillApplicationObject(_Application);
 
             if (_Mode == enMode.AddNew)
             {
+                FillApplicationObject(_Application);
 
-                if (CheckSaveValidity(
-                        _Application.ApplicantPersonID,
-                        licenceClass.ID))
+                if (!_Application.Save())
                 {
                     MessageBox.Show(
-                        "Choose another license class. " +
-                        "The selected person already has an active application for this license class.",
+                        "Failed to save Application.",
                         "Error",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
 
                     return;
                 }
+
+                FillLocalDrivingLicenseObject(
+                    _LocalLicenseApp,
+                    licenceClass.ID);
+
             }
 
-            if (!_Application.Save())
+            if(_Mode == enMode.Update)
+            {
+                _LocalLicenseApp.Application.AppDate = DateTime.Now;
+                _LocalLicenseApp.Application.Save();
+
+
+                _LocalLicenseApp.LicenseClassID = licenceClass.ID;
+            }
+
+            if (CheckSaveValidity( _Application.ApplicantPersonID, licenceClass.ID))
             {
                 MessageBox.Show(
-                    "Failed to save Application.",
+                    "Choose another license class. " +
+                    "The selected person already has an active application for this license class.",
                     "Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -231,11 +244,7 @@ namespace DVLDInterfaceLayer
                 return;
             }
 
-            FillLocalDrivingLicenseObject(
-                _LocalLicense,
-                licenceClass.ID);
-
-            if (!_LocalLicense.Save())
+              if (!_LocalLicenseApp.Save())
             {
                 MessageBox.Show(
                     "Failed to save Local Driving License Application.",
@@ -259,7 +268,7 @@ namespace DVLDInterfaceLayer
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
 
-            lblID.Text = _LocalLicense.ID.ToString();
+            lblID.Text = _LocalLicenseApp.ID.ToString();
         }
 
         private void frmNewLocalDrivingLicenceApplication_FormClosing(object sender, FormClosingEventArgs e)

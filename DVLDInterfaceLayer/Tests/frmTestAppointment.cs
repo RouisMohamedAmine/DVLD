@@ -200,7 +200,16 @@ namespace DVLDInterfaceLayer
 
             int AppointmentID = Convert.ToInt32(dvgAppointments.CurrentRow.Cells[0].Value);
 
-            Form frm = new frmScheduleTest(AppointmentID, _LocalDrivingLicenseID,_TestTypeID, _CreatedUserID,false);
+            bool IsRetake = clsTests.IsTestFailed(
+                _LocalDrivingLicenseID, _TestTypeID);
+
+            Form frm = new frmScheduleTest(
+                AppointmentID,
+                _LocalDrivingLicenseID,
+                _TestTypeID,
+                _CreatedUserID,
+                IsRetake);
+
             frm.ShowDialog();
 
             LoadAppointments();

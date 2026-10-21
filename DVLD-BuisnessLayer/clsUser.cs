@@ -76,30 +76,23 @@ namespace DVLD_BuisnessLayer
 
         }
 
-        public static clsUser FindbyUserName(string UserName)
+        public static clsUser FindByUsernameAndPassword(string UserName, string Password)
         {
-            int PersonID = -1;
             int UserID = -1;
-            string Password = "";
+            int PersonID = -1;
+
             bool IsActive = false;
 
-            if (DVLD_DataAccessLayer.clsUsersDataAccess.FindbyUserName(UserName, ref UserID, ref PersonID, ref Password,
-                ref IsActive))
-            {
-                clsPerson Person = clsPerson.FindbyID(PersonID);
+            bool IsFound = clsUsersDataAccess.GetUserInfoByUsernameAndPassword
+                                (UserName, Password, ref UserID, ref PersonID, ref IsActive);
 
-                if (Person != null)
+            clsPerson Person = clsPerson.FindbyID(PersonID);
 
-                    return new clsUser(UserID, PersonID, UserName, Password, IsActive, Person);
+            if (Person != null && IsFound) 
 
-
-                else
-                    return null;
-
-            }
-
-            return null;
-
+                return new clsUser(UserID, PersonID, UserName, Password, IsActive, Person);
+            else
+                return null;
         }
 
         public static clsUser FindUserbyPersonID(int PersonID)

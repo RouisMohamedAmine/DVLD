@@ -47,7 +47,6 @@
             this.ctrlShowDetails1.PersonID = 0;
             this.ctrlShowDetails1.Size = new System.Drawing.Size(638, 293);
             this.ctrlShowDetails1.TabIndex = 10;
-            this.ctrlShowDetails1.Load += new System.EventHandler(this.ctrlShowDetails1_Load);
             // 
             // panel1
             // 
@@ -139,7 +138,6 @@
             this.Controls.Add(this.ctrlShowDetails1);
             this.Name = "ctrlPersonalInfo";
             this.Size = new System.Drawing.Size(650, 400);
-            this.Load += new System.EventHandler(this.ctrlUserPersonalInfo_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);

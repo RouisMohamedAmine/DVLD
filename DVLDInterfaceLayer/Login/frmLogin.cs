@@ -41,22 +41,33 @@ namespace DVLDInterfaceLayer
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            User = clsUser.FindbyUserName(tbUserName.Text);
+            clsUser User = clsUser.FindByUsernameAndPassword(tbUserName.Text.Trim(), tbPassword.Text.Trim());
 
-            if (User != null && tbPassword.Text == User.Password)
+            if (User != null)
             {
+                if (cbRememberMe.Checked)
+                {
+                    clsGlobal.RememberUsernameAndPassword(tbUserName.Text.Trim(), tbPassword.Text.Trim());
+                }
+
+                else
+                {
+                    clsGlobal.RememberUsernameAndPassword("", "");
+                }
+
+                if (!User.IsActive)
+                {
+
+                    tbUserName.Focus();
+                    MessageBox.Show("Your account is not Active, Contact Admin.", "In Active Account", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+
                 clsGlobal.CurrentUser = User;
 
-                this.Hide();
-
-                Form frm = new frmMain(User.UserID);
+                Form frm = new frmMain();
                 frm.ShowDialog();
-
-                if(!cbRememberMe.Checked)
-                {
-                    tbUserName.Clear();
-                    tbPassword.Clear();
-                }
 
                 this.Show();
 
@@ -116,6 +127,20 @@ namespace DVLDInterfaceLayer
                 e.SuppressKeyPress = true;
                 btnLogin.PerformClick();
             }
+        }
+
+        private void frmLogin_Load(object sender, EventArgs e)
+        {
+            string UserName = "", Password = "";
+
+            if (clsGlobal.GetStoredCredential(ref UserName, ref Password))
+            {
+                tbUserName.Text = UserName;
+                tbPassword.Text = Password;
+                cbRememberMe.Checked = true;
+            }
+            else
+                cbRememberMe.Checked = false;
         }
     }
 }

@@ -62,7 +62,6 @@ namespace DVLDInterfaceLayer
                             MessageBoxIcon.Error);
 
                         ctrlLicenseInfo1.ClearLicenseData();
-                        ctrlIntAppInfo1.ClearApplicationInfo();
 
                         return;
                     }
@@ -79,7 +78,6 @@ namespace DVLDInterfaceLayer
                             MessageBoxIcon.Error);
 
                         ctrlLicenseInfo1.ClearLicenseData();
-                        ctrlIntAppInfo1.ClearApplicationInfo();
 
                         return;
                     }
@@ -98,7 +96,6 @@ namespace DVLDInterfaceLayer
                             MessageBoxIcon.Error);
 
                         ctrlLicenseInfo1.ClearLicenseData();
-                        ctrlIntAppInfo1.ClearApplicationInfo();
 
                         return;
                     }
@@ -275,9 +272,10 @@ namespace DVLDInterfaceLayer
                 return;
             }
 
+
             lblLicenseInfo.Enabled = true;
 
-            Issued?.Invoke(Application.AppID,InternationalLicense.ID);
+            Issued?.Invoke(Application.AppID, InternationalLicense.ID);
 
             MessageBox.Show(" Issued Successfully with International License ID : " + InternationalLicense.ID, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

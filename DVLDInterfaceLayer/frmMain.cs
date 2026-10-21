@@ -16,11 +16,10 @@ namespace DVLDInterfaceLayer
         int UserID;
 
         clsUser User;
-        public frmMain(int UserID)
+        public frmMain()
         {
             InitializeComponent();
 
-            this.UserID = UserID;
         }
 
         private void frmMain_Resize(object sender, EventArgs e)
@@ -64,13 +63,13 @@ namespace DVLDInterfaceLayer
 
         private void currentUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           Form frm = new frmUserDetails(UserID);
+           Form frm = new frmUserDetails(clsGlobal.CurrentUser.UserID);
            frm.ShowDialog();
         }
 
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new frmChangePassword(UserID);
+            Form frm = new frmChangePassword(clsGlobal.CurrentUser.UserID);
             frm.ShowDialog();
         }
 
@@ -111,7 +110,7 @@ namespace DVLDInterfaceLayer
 
         private void localDrivingLicenceToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            User = clsUser.FindbyID(UserID);
+            User = clsUser.FindbyID(clsGlobal.CurrentUser.UserID);
             Form frm = new frmNewLocalDrivingLicenceApplication(-1);
             frm.ShowDialog();
         }

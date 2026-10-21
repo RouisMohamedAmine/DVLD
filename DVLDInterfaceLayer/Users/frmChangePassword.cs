@@ -21,6 +21,13 @@ namespace DVLDInterfaceLayer
 
             _User = clsUser.FindbyID(UserID);
 
+            if(_User == null)
+            {
+                MessageBox.Show("User Not Found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
+            }
+
             ctrlShowUserDetails1.LoadUserDetails(UserID);
 
         }
@@ -93,9 +100,16 @@ namespace DVLDInterfaceLayer
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            this.ValidateChildren();
+            if (!this.ValidateChildren())
+            {
+              
+                MessageBox.Show("Some fileds are not valide!, put the mouse over the red icon(s) to see the erro",
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             string NewPassword = tbNewPassword.Text;
+
             DialogResult result = MessageBox.Show(
              "Are you sure of These Information?",
              "Confirm Saving",
@@ -107,6 +121,12 @@ namespace DVLDInterfaceLayer
                 if (_User.ChangePassword(_User.UserID, NewPassword))
                 {
                     MessageBox.Show( "Password Changed Succesfully","Confirm Changing",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                }
+
+                else
+                {
+                    MessageBox.Show("An Error Occured, Password did not change.",
+                       "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 

@@ -126,17 +126,6 @@ namespace DVLDInterfaceLayer
 
             ctrlLicenseInfo1.LoadLicenseData(_LocalLicense.ID);
 
-            if (!_LocalLicense.IsActive)
-            {
-                MessageBox.Show(
-                    "This License is not Active.",
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-
-                return;
-            }
-
             if (clsDetainLicenses.IsLicenseDetained(_LocalLicense.ID))
             {
                 MessageBox.Show(

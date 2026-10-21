@@ -23,6 +23,8 @@ namespace DVLD_BuisnessLayer
             this.ApplicationID = -1;
             this.LicenseClassID = -1;
 
+            Mode = enMode.AddNew;
+
         }
         public clsLocalDrivingLicenceApp(int ID,int ApplcationID,int LicenseClassID)
         {
@@ -30,6 +32,7 @@ namespace DVLD_BuisnessLayer
             this.ApplicationID = ApplcationID;
             this.LicenseClassID = LicenseClassID;
 
+            Mode = enMode.Update;
         }
 
         public static DataTable GetAllLocalLicenses()

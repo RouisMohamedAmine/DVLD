@@ -265,5 +265,10 @@ namespace DVLDInterfaceLayer
             Form frm = new frmLicenseInfo(NewLicense.ID);
             frm.ShowDialog();
         }
+
+        private void tabLocalLicenseinfo_Click(object sender, EventArgs e)
+        {
+
+        }
     }
     }

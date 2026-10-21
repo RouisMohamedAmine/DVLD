@@ -14,7 +14,9 @@ namespace DVLDInterfaceLayer
 {
     public partial class ctrlApplicationDetails : UserControl
     {
-        private int _LocalLicenseID;
+        private int _LocalLicenseAppID;
+        clsLocalDrivingLicenceApp LocalLicense;
+        clsApplications Application;
 
         public ctrlApplicationDetails()
         {
@@ -22,21 +24,21 @@ namespace DVLDInterfaceLayer
 
         }
 
-        public void LoadInfo(int LocaLicenseID)
+        public void LoadInfo(int LocaLicenseAppID)
         {
-            _LocalLicenseID = LocaLicenseID;
-            LoadAppData(LocaLicenseID);
+            _LocalLicenseAppID = LocaLicenseAppID;
+            LoadAppData(LocaLicenseAppID);
         }
 
         private void LoadAppData(int LocalLicenseID)
         {
-            clsLocalDrivingLicenceApp LocalLicense =
+             LocalLicense =
                 clsLocalDrivingLicenceApp.FindByID(LocalLicenseID);
 
             if (LocalLicense == null)
                 return;
 
-            clsApplications Application =
+             Application =
                 clsApplications.FindApplicationByID(LocalLicense.ApplicationID);
 
             if (Application == null)
@@ -89,29 +91,18 @@ namespace DVLDInterfaceLayer
 
         private void lblViewPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            clsLocalDrivingLicenceApp localDrivingLicenceApp = clsLocalDrivingLicenceApp.FindByID(_LocalLicenseID);
-
-            if (localDrivingLicenceApp == null)
-                return;
-
-            clsApplications Application =
-                clsApplications.FindApplicationByID(localDrivingLicenceApp.ApplicationID);
-
-            if (Application == null)
-                return;
-
             Form frm = new frmPersonDetails(Application.ApplicantPersonID);
             frm.ShowDialog();
         }
 
         private void lblShowLicenseInfo_Click(object sender, EventArgs e)
         {
-            clsLocalDrivingLicenceApp localDrivingLicenceApp = clsLocalDrivingLicenceApp.FindByID(_LocalLicenseID);
+            clsLocalLicenses localDrivingLicence = clsLocalLicenses.FindByAppID(Application.AppID);
 
-            if (localDrivingLicenceApp == null)
+            if (localDrivingLicence == null)
                 return;
 
-            Form frm = new frmLicenseInfo(localDrivingLicenceApp.ApplicationID);
+            Form frm = new frmLicenseInfo(localDrivingLicence.ID);
             frm.ShowDialog();
         }
     }

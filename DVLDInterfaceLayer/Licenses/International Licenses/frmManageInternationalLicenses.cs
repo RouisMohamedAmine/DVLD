@@ -33,11 +33,7 @@ namespace DVLDInterfaceLayer
 
         private void LoadData()
         {
-            _dvIntLicenses = DVLD_BuisnessLayer.clsInternationalLicenses.GetAllInternationalLicenses().DefaultView;
-
-            dvgInternationalDL.DataSource = _dvIntLicenses;
-
-            lblLicensesRecords.Text = dvgInternationalDL.Rows.Count.ToString();
+            frmManageInternationalLicenses_Load(null, null);
 
         }
 

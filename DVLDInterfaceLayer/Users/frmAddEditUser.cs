@@ -271,5 +271,31 @@ namespace DVLDInterfaceLayer
         {
 
         }
+
+        private void pbShowPassword_Click(object sender, EventArgs e)
+        {
+            tbPassword.UseSystemPasswordChar = !tbPassword.UseSystemPasswordChar;
+
+            if (tbPassword.UseSystemPasswordChar)
+
+                pbShowPassword.Image = Properties.Resources.eye;
+
+            else
+
+                pbShowPassword.Image = Properties.Resources.hidden;
+        }
+
+        private void pbShowConfirmPassword_Click(object sender, EventArgs e)
+        {
+            tbPassword.UseSystemPasswordChar = !tbPassword.UseSystemPasswordChar;
+
+            if (tbPassword.UseSystemPasswordChar)
+
+                pbShowPassword.Image = Properties.Resources.eye;
+
+            else
+
+                pbShowPassword.Image = Properties.Resources.hidden;
+        }
     }
 }
