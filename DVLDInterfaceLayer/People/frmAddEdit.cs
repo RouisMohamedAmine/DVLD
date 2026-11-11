@@ -174,6 +174,14 @@ namespace DVLDInterfaceLayer
 
         public void LoadPersonData(clsPerson Person)
         {
+            if (Person == null) 
+            {
+                MessageBox.Show("Person not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                this.Close();
+                return;
+            }
+
             lblPersonID.Text = Person.PersonID.ToString();
             tbFirstName.Text = Person.FirstName;
             tbSecondName.Text = Person.SecondName;

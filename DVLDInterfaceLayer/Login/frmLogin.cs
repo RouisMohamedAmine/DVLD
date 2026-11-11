@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Win32;
 using DVLD_BuisnessLayer;
 
 namespace DVLDInterfaceLayer
@@ -47,12 +48,21 @@ namespace DVLDInterfaceLayer
             {
                 if (cbRememberMe.Checked)
                 {
-                    clsGlobal.RememberUsernameAndPassword(tbUserName.Text.Trim(), tbPassword.Text.Trim());
+                    Registry.SetValue(clsGlobal.keyPath, "Username", tbUserName.Text.Trim());
+                    Registry.SetValue(clsGlobal.keyPath, "Password", tbPassword.Text);
                 }
 
                 else
                 {
-                    clsGlobal.RememberUsernameAndPassword("", "");
+                    using(RegistryKey key = Registry.CurrentUser.OpenSubKey("Software\\DVLD_RememberMe", true))
+                    {
+                        if (key != null)
+                        {
+                            key.DeleteValue("Username", false);
+                            key.DeleteValue("Password", false);
+                        }
+                    }
+
                 }
 
                 if (!User.IsActive)
@@ -131,9 +141,11 @@ namespace DVLDInterfaceLayer
 
         private void frmLogin_Load(object sender, EventArgs e)
         {
-            string UserName = "", Password = "";
+            string UserName = Registry.GetValue(clsGlobal.keyPath, "Username", null) as string;
+            string Password = Registry.GetValue(clsGlobal.keyPath, "Password", null) as string;
 
-            if (clsGlobal.GetStoredCredential(ref UserName, ref Password))
+
+            if (UserName != null && Password != null)
             {
                 tbUserName.Text = UserName;
                 tbPassword.Text = Password;
