@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsEventLogger.cs" />
     <Compile Include="clsInternationalLicensesDataAccess.cs" />
     <Compile Include="clsDetainLicensesDataAccess.cs" />
     <Compile Include="clsDriversDataAccess.cs" />

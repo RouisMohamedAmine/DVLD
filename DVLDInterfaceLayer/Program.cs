@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Diagnostics;
 
 namespace DVLDInterfaceLayer
 {
@@ -14,18 +15,10 @@ namespace DVLDInterfaceLayer
         [STAThread]
         static void Main()
         {
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new frmLogin());
-            //Application.Run(new frmNewLocalDrivingLicenceApplication());
-            //Application.Run(new frmManageTestTypes());
-            //Application.Run(new frmManageApplicationTypes());
-            //Application.Run(new frmMain());
-            //Application.Run(new frmManageUsers());
-            //Application.Run(new frmAddEditUser());
-            //Application.Run(new frmManagePeople());
-            //Application.Run(new frmAddEdit());
-            //Application.Run(new frmTest());
         }
     }
 }

@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DVLD.DataAccessLayer;
 
 namespace DVLD_DataAccessLayer
 {
@@ -35,7 +36,7 @@ namespace DVLD_DataAccessLayer
 
             catch (Exception ex)
             {
-                //console.Error.WriteLine(ex.Message);
+                clsEventLogger.LogError(ex);
             }
 
             finally
@@ -89,7 +90,7 @@ namespace DVLD_DataAccessLayer
 
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                clsEventLogger.LogError(ex);
             }
 
             finally
@@ -144,7 +145,7 @@ namespace DVLD_DataAccessLayer
 
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                clsEventLogger.LogError(ex);
             }
 
             finally
@@ -350,7 +351,7 @@ namespace DVLD_DataAccessLayer
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    clsEventLogger.LogError(ex);
                 }
             }
 
@@ -387,7 +388,7 @@ namespace DVLD_DataAccessLayer
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    clsEventLogger.LogError(ex);
                     return false;
                 }
             }
@@ -416,7 +417,7 @@ namespace DVLD_DataAccessLayer
 
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                clsEventLogger.LogError(ex);
             }
 
             finally
