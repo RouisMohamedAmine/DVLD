@@ -125,54 +125,42 @@ namespace DVLD_DataAccessLayer
             return IsFound;
         }
 
-        public static bool GetUserInfoByUsernameAndPassword(string UserName, string Password,
-      ref int UserID, ref int PersonID, ref bool IsActive)
+        public static bool GetUserInfoByUsername(string UserName,
+        ref int UserID, ref int PersonID, ref bool IsActive,
+        ref string HashedPassword)
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Users WHERE Username = @Username and Password=@Password;";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@Username", UserName);
-            command.Parameters.AddWithValue("@Password", Password);
-
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT UserID, PersonID, UserName, Password, IsActive FROM Users WHERE UserName = @UserName;";
 
-                if (reader.Read())
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@UserName", UserName);
+
+                try
                 {
-                    isFound = true;
-                    UserID = (int)reader["UserID"];
-                    PersonID = (int)reader["PersonID"];
-                    UserName = (string)reader["UserName"];
-                    Password = (string)reader["Password"];
-                    IsActive = (bool)reader["IsActive"];
+                    connection.Open();
 
+                    SqlDataReader reader = command.ExecuteReader();
 
+                    if (reader.Read())
+                    {
+                        isFound = true;
+
+                        UserID = (int)reader["UserID"];
+                        PersonID = (int)reader["PersonID"];
+                        HashedPassword = (string)reader["Password"];
+                        IsActive = (bool)reader["IsActive"];
+                    }
+
+                    reader.Close();
                 }
-                else
+                catch (Exception ex)
                 {
+                    clsEventLogger.LogError(ex);
                     isFound = false;
                 }
-
-                reader.Close();
-
-
-            }
-            catch (Exception ex)
-            {
-                clsEventLogger.LogError(ex);
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -501,7 +489,7 @@ namespace DVLD_DataAccessLayer
             return UserID;
         }
 
-        public static bool Update(int UserID, string UserName, string Password, bool IsActive)
+        public static bool Update(int UserID, string UserName, bool IsActive)
         {
             int rowsAffected = 0;
 
@@ -509,7 +497,6 @@ namespace DVLD_DataAccessLayer
 
             string query = @"Update  Users  
                             set UserName = @UserName,
-                                Password = @Password, 
                                 IsActive = @IsActive
                                 where UserID = @UserID";
 
@@ -517,7 +504,6 @@ namespace DVLD_DataAccessLayer
 
             command.Parameters.AddWithValue("@UserID", UserID);
             command.Parameters.AddWithValue("@UserName", UserName);
-            command.Parameters.AddWithValue("@Password", Password);
             command.Parameters.AddWithValue("@IsActive", IsActive);
 
             try
@@ -541,6 +527,7 @@ namespace DVLD_DataAccessLayer
             return (rowsAffected > 0);
 
         }
+
 
     }
 }

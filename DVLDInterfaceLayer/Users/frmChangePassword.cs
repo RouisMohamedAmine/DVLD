@@ -40,7 +40,7 @@ namespace DVLDInterfaceLayer
                 errorProvider1.SetError(tbCurrentPassword, "Current Password is required");
             }
 
-            if (tbCurrentPassword.Text != _User.Password)
+            if (!_User.VerifyCurrentPassword(tbCurrentPassword.Text)) 
             {
                 e.Cancel = true;
                 errorProvider1.SetError(tbCurrentPassword, "Wrong Password , Please Enter The Correct One  ");

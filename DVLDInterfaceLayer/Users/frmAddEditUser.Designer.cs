@@ -34,8 +34,11 @@
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPersonalinfo = new System.Windows.Forms.TabPage();
             this.lblEditPerson = new System.Windows.Forms.LinkLabel();
+            this.ctrlUserPersonalInfo1 = new DVLDInterfaceLayer.ctrlPersonalInfo();
             this.btnNext = new System.Windows.Forms.Button();
             this.tabLogininfo = new System.Windows.Forms.TabPage();
+            this.pbShowConfirmPassword = new System.Windows.Forms.PictureBox();
+            this.pbShowPassword = new System.Windows.Forms.PictureBox();
             this.tbUserName = new System.Windows.Forms.TextBox();
             this.cbIsActive = new System.Windows.Forms.CheckBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -43,8 +46,8 @@
             this.label4 = new System.Windows.Forms.Label();
             this.tbPassword = new System.Windows.Forms.TextBox();
             this.tbConfirmPassword = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblConfirmPassword = new System.Windows.Forms.Label();
+            this.lblPassword = new System.Windows.Forms.Label();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -52,19 +55,16 @@
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
-            this.pbShowPassword = new System.Windows.Forms.PictureBox();
-            this.pbShowConfirmPassword = new System.Windows.Forms.PictureBox();
-            this.ctrlUserPersonalInfo1 = new DVLDInterfaceLayer.ctrlPersonalInfo();
             this.tabControl1.SuspendLayout();
             this.tabPersonalinfo.SuspendLayout();
             this.tabLogininfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbShowConfirmPassword)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbShowPassword)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbShowPassword)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbShowConfirmPassword)).BeginInit();
             this.SuspendLayout();
             // 
             // lblModeName
@@ -115,6 +115,16 @@
             this.lblEditPerson.Text = "Edit Person ";
             this.lblEditPerson.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lblEditPerson_LinkClicked);
             // 
+            // ctrlUserPersonalInfo1
+            // 
+            this.ctrlUserPersonalInfo1.Location = new System.Drawing.Point(0, 0);
+            this.ctrlUserPersonalInfo1.Margin = new System.Windows.Forms.Padding(12);
+            this.ctrlUserPersonalInfo1.Name = "ctrlUserPersonalInfo1";
+            this.ctrlUserPersonalInfo1.SelectedPersonID = 0;
+            this.ctrlUserPersonalInfo1.Size = new System.Drawing.Size(1358, 790);
+            this.ctrlUserPersonalInfo1.TabIndex = 0;
+            this.ctrlUserPersonalInfo1.Load += new System.EventHandler(this.ctrlUserPersonalInfo1_Load);
+            // 
             // btnNext
             // 
             this.btnNext.BackColor = System.Drawing.SystemColors.ButtonHighlight;
@@ -146,8 +156,8 @@
             this.tabLogininfo.Controls.Add(this.label4);
             this.tabLogininfo.Controls.Add(this.tbPassword);
             this.tabLogininfo.Controls.Add(this.tbConfirmPassword);
-            this.tabLogininfo.Controls.Add(this.label3);
-            this.tabLogininfo.Controls.Add(this.label2);
+            this.tabLogininfo.Controls.Add(this.lblConfirmPassword);
+            this.tabLogininfo.Controls.Add(this.lblPassword);
             this.tabLogininfo.Controls.Add(this.pictureBox4);
             this.tabLogininfo.Controls.Add(this.pictureBox2);
             this.tabLogininfo.Controls.Add(this.pictureBox1);
@@ -160,6 +170,30 @@
             this.tabLogininfo.TabIndex = 1;
             this.tabLogininfo.Text = "Login Info";
             this.tabLogininfo.UseVisualStyleBackColor = true;
+            // 
+            // pbShowConfirmPassword
+            // 
+            this.pbShowConfirmPassword.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pbShowConfirmPassword.Image = global::DVLDInterfaceLayer.Properties.Resources.eye;
+            this.pbShowConfirmPassword.Location = new System.Drawing.Point(902, 515);
+            this.pbShowConfirmPassword.Margin = new System.Windows.Forms.Padding(6);
+            this.pbShowConfirmPassword.Name = "pbShowConfirmPassword";
+            this.pbShowConfirmPassword.Size = new System.Drawing.Size(32, 31);
+            this.pbShowConfirmPassword.TabIndex = 81;
+            this.pbShowConfirmPassword.TabStop = false;
+            this.pbShowConfirmPassword.Click += new System.EventHandler(this.pbShowConfirmPassword_Click);
+            // 
+            // pbShowPassword
+            // 
+            this.pbShowPassword.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pbShowPassword.Image = global::DVLDInterfaceLayer.Properties.Resources.eye;
+            this.pbShowPassword.Location = new System.Drawing.Point(902, 403);
+            this.pbShowPassword.Margin = new System.Windows.Forms.Padding(6);
+            this.pbShowPassword.Name = "pbShowPassword";
+            this.pbShowPassword.Size = new System.Drawing.Size(32, 31);
+            this.pbShowPassword.TabIndex = 80;
+            this.pbShowPassword.TabStop = false;
+            this.pbShowPassword.Click += new System.EventHandler(this.pbShowPassword_Click);
             // 
             // tbUserName
             // 
@@ -241,29 +275,29 @@
             this.tbConfirmPassword.UseSystemPasswordChar = true;
             this.tbConfirmPassword.Validating += new System.ComponentModel.CancelEventHandler(this.tbConfirmPassword_Validating);
             // 
-            // label3
+            // lblConfirmPassword
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Arial", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label3.Location = new System.Drawing.Point(104, 506);
-            this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(419, 49);
-            this.label3.TabIndex = 65;
-            this.label3.Text = "Confirm Password :";
+            this.lblConfirmPassword.AutoSize = true;
+            this.lblConfirmPassword.Font = new System.Drawing.Font("Arial", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmPassword.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblConfirmPassword.Location = new System.Drawing.Point(104, 506);
+            this.lblConfirmPassword.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.lblConfirmPassword.Name = "lblConfirmPassword";
+            this.lblConfirmPassword.Size = new System.Drawing.Size(419, 49);
+            this.lblConfirmPassword.TabIndex = 65;
+            this.lblConfirmPassword.Text = "Confirm Password :";
             // 
-            // label2
+            // lblPassword
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Arial", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label2.Location = new System.Drawing.Point(104, 392);
-            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(258, 49);
-            this.label2.TabIndex = 65;
-            this.label2.Text = " Password :";
+            this.lblPassword.AutoSize = true;
+            this.lblPassword.Font = new System.Drawing.Font("Arial", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPassword.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblPassword.Location = new System.Drawing.Point(104, 392);
+            this.lblPassword.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.lblPassword.Name = "lblPassword";
+            this.lblPassword.Size = new System.Drawing.Size(258, 49);
+            this.lblPassword.TabIndex = 65;
+            this.lblPassword.Text = " Password :";
             // 
             // pictureBox4
             // 
@@ -350,40 +384,6 @@
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
-            // pbShowPassword
-            // 
-            this.pbShowPassword.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pbShowPassword.Image = global::DVLDInterfaceLayer.Properties.Resources.eye;
-            this.pbShowPassword.Location = new System.Drawing.Point(902, 403);
-            this.pbShowPassword.Margin = new System.Windows.Forms.Padding(6);
-            this.pbShowPassword.Name = "pbShowPassword";
-            this.pbShowPassword.Size = new System.Drawing.Size(32, 31);
-            this.pbShowPassword.TabIndex = 80;
-            this.pbShowPassword.TabStop = false;
-            this.pbShowPassword.Click += new System.EventHandler(this.pbShowPassword_Click);
-            // 
-            // pbShowConfirmPassword
-            // 
-            this.pbShowConfirmPassword.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pbShowConfirmPassword.Image = global::DVLDInterfaceLayer.Properties.Resources.eye;
-            this.pbShowConfirmPassword.Location = new System.Drawing.Point(902, 515);
-            this.pbShowConfirmPassword.Margin = new System.Windows.Forms.Padding(6);
-            this.pbShowConfirmPassword.Name = "pbShowConfirmPassword";
-            this.pbShowConfirmPassword.Size = new System.Drawing.Size(32, 31);
-            this.pbShowConfirmPassword.TabIndex = 81;
-            this.pbShowConfirmPassword.TabStop = false;
-            this.pbShowConfirmPassword.Click += new System.EventHandler(this.pbShowConfirmPassword_Click);
-            // 
-            // ctrlUserPersonalInfo1
-            // 
-            this.ctrlUserPersonalInfo1.Location = new System.Drawing.Point(0, 0);
-            this.ctrlUserPersonalInfo1.Margin = new System.Windows.Forms.Padding(12);
-            this.ctrlUserPersonalInfo1.Name = "ctrlUserPersonalInfo1";
-            this.ctrlUserPersonalInfo1.SelectedPersonID = 0;
-            this.ctrlUserPersonalInfo1.Size = new System.Drawing.Size(1358, 790);
-            this.ctrlUserPersonalInfo1.TabIndex = 0;
-            this.ctrlUserPersonalInfo1.Load += new System.EventHandler(this.ctrlUserPersonalInfo1_Load);
-            // 
             // frmAddEditUser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -406,13 +406,13 @@
             this.tabPersonalinfo.PerformLayout();
             this.tabLogininfo.ResumeLayout(false);
             this.tabLogininfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbShowConfirmPassword)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbShowPassword)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbShowPassword)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbShowConfirmPassword)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -436,9 +436,9 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.TextBox tbPassword;
         private System.Windows.Forms.TextBox tbConfirmPassword;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblConfirmPassword;
         private System.Windows.Forms.PictureBox pictureBox3;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox tbUserName;
         private System.Windows.Forms.ErrorProvider errorProvider1;
         private ctrlPersonalInfo ctrlUserPersonalInfo1;

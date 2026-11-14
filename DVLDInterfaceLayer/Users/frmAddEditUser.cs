@@ -92,7 +92,6 @@ namespace DVLDInterfaceLayer
         {
             lblUserID.Text = User.UserID.ToString();
             tbUserName.Text = User.UserName;
-            tbPassword.Text = User.Password;
 
             if (User.IsActive == true)
                 cbIsActive.Checked = true;
@@ -130,6 +129,17 @@ namespace DVLDInterfaceLayer
 
                 ctrlUserPersonalInfo1.LoadPersonDetails(_User.PersonID);
                 LoadUserData(_User);
+
+                lblPassword.Visible = false;
+                lblConfirmPassword.Visible = false;
+
+                tbPassword.Visible = false;
+                tbConfirmPassword.Visible = false;
+
+                pbShowPassword.Visible = false;
+                pbShowConfirmPassword.Visible = false;
+
+
             }
         }
 

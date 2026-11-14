@@ -80,19 +80,25 @@ namespace DVLD_BuisnessLayer
         {
             int UserID = -1;
             int PersonID = -1;
-
             bool IsActive = false;
 
-            bool IsFound = clsUsersDataAccess.GetUserInfoByUsernameAndPassword
-                                (UserName, Password, ref UserID, ref PersonID, ref IsActive);
+            string HashedPassword = "";
+
+            bool IsFound = clsUsersDataAccess.GetUserInfoByUsername(
+                UserName, ref UserID, ref PersonID, ref IsActive, ref HashedPassword);
+
+            if (!IsFound)
+                return null;
+
+            if (!clsSecurity.VerifyPassword(Password, HashedPassword))
+                return null;
 
             clsPerson Person = clsPerson.FindbyID(PersonID);
 
-            if (Person != null && IsFound) 
+            if (Person != null)
+                return new clsUser(UserID, PersonID, UserName, HashedPassword, IsActive, Person);
 
-                return new clsUser(UserID, PersonID, UserName, Password, IsActive, Person);
-            else
-                return null;
+            return null;
         }
 
         public static clsUser FindUserbyPersonID(int PersonID)
@@ -152,19 +158,24 @@ namespace DVLD_BuisnessLayer
 
         public bool ChangePassword(int UserID,string Password)
         {
-            return clsUsersDataAccess.UpdatePassword(UserID,Password);
+            return clsUsersDataAccess.UpdatePassword(UserID, clsSecurity.HashPassword(this.Password));
         }
 
         private bool _AddNewUser()
         {
-            this.UserID = clsUsersDataAccess.AddNew(this.PersonID,this.UserName,this.Password,this.IsActive);
+            this.UserID = clsUsersDataAccess.AddNew(this.PersonID,this.UserName,clsSecurity.HashPassword(this.Password),this.IsActive);
 
             return (this.UserID != 0);
         }
 
         private bool _UpdateUser()
         {
-            return clsUsersDataAccess.Update(this.UserID,this.UserName,this.Password,this.IsActive);  
+            return clsUsersDataAccess.Update(this.UserID,this.UserName,this.IsActive);  
+        }
+
+        public bool VerifyCurrentPassword(string Password)
+        {
+            return clsSecurity.VerifyPassword(Password, this.Password);
         }
 
         public bool SaveUser()
